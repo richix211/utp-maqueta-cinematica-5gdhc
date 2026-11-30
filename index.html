@@ -557,262 +557,238 @@
 
             <!-- Engineering Blueprint Grid Background -->
             <rect x="0" y="0" width="1100" height="470" fill="url(#pidGridMajor)"/>
-            <!-- Floor Line -->
-            <line x1="25" y1="430" x2="1075" y2="430" stroke="#334155" stroke-width="2.5"/>
-            <text x="35" y="452" fill="#475569" font-size="11" font-family="monospace" font-weight="bold">COTA DE PISO INDUSTRIAL: ±0.00 m</text>
-            <text x="720" y="452" fill="#0f172a" font-size="11" font-family="monospace" font-weight="bold">ESQUEMA TÉCNICO DE INGENIERÍA • FLUJO EN TIEMPO REAL</text>
 
             <!-- ========================================================================= -->
-            <!-- SCENE 1: DATA CENTER RACK 42U -> SERPENTÍN EN TANQUE SANITARIO Y DUCHAS   -->
+            <!-- FIXED LEFT ZONE (X: 14 to 268): NUESTRA MAQUETA UTP (COMPARACIÓN DIRECTA) -->
             <!-- ========================================================================= -->
+            <rect x="14" y="14" width="252" height="442" rx="10" fill="#f8fafc" stroke="#64748b" stroke-width="2"/>
+            <rect x="14" y="14" width="252" height="34" rx="8" fill="#1e293b"/>
+            <text x="140" y="35" fill="#f8fafc" font-size="11.5" font-weight="bold" text-anchor="middle">NUESTRA MAQUETA (ESCALA 1:5)</text>
+
+            <!-- Mini Replica of Ernesto's Wood & PVC Maqueta -->
+            <rect x="50" y="356" width="180" height="16" rx="2" fill="#d4a36a" stroke="#78350f" stroke-width="1.5"/>
+            <rect x="120" y="340" width="10" height="16" fill="#c89d66" stroke="#78350f"/>
+            <rect x="150" y="340" width="10" height="16" fill="#c89d66" stroke="#78350f"/>
+            <rect x="62" y="130" width="10" height="226" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+            <rect x="208" y="130" width="10" height="226" fill="#ffffff" stroke="#475569" stroke-width="1.5"/>
+            <path d="M 140 100 L 103 100 C 83 100, 76 116, 76 140 L 76 305 C 76 330, 93 340, 118 340 L 162 340 C 187 340, 204 330, 204 305 L 204 140 C 204 116, 197 100, 177 100 Z"
+                  fill="none" stroke="#dc2626" stroke-width="9"/>
+            <path d="M 76 290 C 76 325, 90 338, 116 340" fill="none" stroke="#0f172a" stroke-width="13" stroke-linecap="round"/>
+            <rect x="126" y="93" width="28" height="13" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+            <rect x="135" y="74" width="10" height="20" rx="1.5" fill="#d97706" stroke="#78350f" stroke-width="1.2"/>
+
+            <text x="140" y="66" fill="#78350f" font-size="10.5" font-weight="bold" text-anchor="middle">❶ Racor "T" Bronce (Purga)</text>
+            <text x="140" y="210" fill="#991b1b" font-size="11.5" font-weight="bold" text-anchor="middle">H = 0.34 m</text>
+            <text x="140" y="228" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">ΔP = 28.72 Pa</text>
+            <text x="140" y="246" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">Q̇ = 197.32 W</text>
+            <text x="140" y="392" fill="#dc2626" font-size="10.5" font-weight="bold" text-anchor="middle">❷ Curva Negra (Calor 48°C)</text>
+            <text x="140" y="410" fill="#0284c7" font-size="10.5" font-weight="bold" text-anchor="middle">❸ Rama Derecha (Enfría 23°C)</text>
+            <text x="140" y="432" fill="#334155" font-size="10" font-weight="bold" text-anchor="middle">Mismo principio a la derecha →</text>
+
+            <!-- ========================================================================= -->
+            <!-- RIGHT ZONE (X: 280 to 1090): 4 PLANTAS INDUSTRIALES REALES ESCALA 1:1     -->
+            <!-- ========================================================================= -->
+
+            <!-- SCENE 1: DATA CENTER RACK 42U (H = 1.50 m, ΔT = 25°C) -->
             <g id="plant-scene-1">
-              <!-- Left: Server Room & 2 Racks 42U -->
-              <rect x="45" y="135" width="230" height="295" rx="6" fill="url(#steelDark)" stroke="#0f172a" stroke-width="2.5"/>
-              <rect x="58" y="148" width="204" height="28" rx="3" fill="#1e293b" stroke="#475569"/>
-              <text x="160" y="167" fill="#38bdf8" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">SALA DE SERVIDORES (RACK 42U)</text>
-              <!-- 5 Blade Server Units with blinking LEDs -->
-              <g transform="translate(60, 186)">
-                <rect x="0" y="0" width="200" height="24" rx="2" fill="#334155" stroke="#64748b"/>
-                <circle cx="14" cy="12" r="4" fill="#22c55e"/><circle cx="28" cy="12" r="4" fill="#22c55e"/><circle cx="42" cy="12" r="4" fill="#ef4444"/>
-                <text x="130" y="16" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">CPU LOAD: 88% (52°C)</text>
+              <rect x="295" y="110" width="190" height="315" rx="6" fill="url(#steelDark)" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="307" y="122" width="166" height="28" rx="3" fill="#991b1b"/>
+              <text x="390" y="140" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">❷ SERVIDOR RACK 42U</text>
+              <rect x="310" y="162" width="160" height="26" rx="2" fill="#334155" stroke="#64748b"/>
+              <circle cx="324" cy="175" r="4" fill="#22c55e"/><circle cx="338" cy="175" r="4" fill="#22c55e"/>
+              <text x="405" y="179" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">PROCESADORES 55°C</text>
 
-                <rect x="0" y="30" width="200" height="24" rx="2" fill="#334155" stroke="#64748b"/>
-                <circle cx="14" cy="42" r="4" fill="#22c55e"/><circle cx="28" cy="42" r="4" fill="#22c55e"/><circle cx="42" cy="42" r="4" fill="#22c55e"/>
-                <text x="130" y="46" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">CPU LOAD: 91% (54°C)</text>
+              <rect x="310" y="198" width="160" height="26" rx="2" fill="#334155" stroke="#64748b"/>
+              <circle cx="324" cy="211" r="4" fill="#22c55e"/><circle cx="338" cy="211" r="4" fill="#ef4444"/>
+              <text x="405" y="215" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">FUENTES PODER 52°C</text>
 
-                <rect x="0" y="60" width="200" height="24" rx="2" fill="#334155" stroke="#64748b"/>
-                <circle cx="14" cy="72" r="4" fill="#22c55e"/><circle cx="28" cy="72" r="4" fill="#facc15"/><circle cx="42" cy="72" r="4" fill="#22c55e"/>
-                <text x="130" y="76" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">STORAGE SAN (49°C)</text>
+              <rect x="310" y="234" width="160" height="26" rx="2" fill="#334155" stroke="#64748b"/>
+              <circle cx="324" cy="247" r="4" fill="#22c55e"/><circle cx="338" cy="247" r="4" fill="#22c55e"/>
+              <text x="405" y="251" fill="#e2e8f0" font-size="10" font-family="monospace" text-anchor="middle">TRÁFICO RED 24/7</text>
 
-                <rect x="0" y="90" width="200" height="24" rx="2" fill="#334155" stroke="#64748b"/>
-                <circle cx="14" cy="102" r="4" fill="#22c55e"/><circle cx="28" cy="102" r="4" fill="#22c55e"/><circle cx="42" cy="102" r="4" fill="#22c55e"/>
-                <text x="130" y="106" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">GPU CLUSTER (55°C)</text>
-              </g>
-              <!-- Water-cooled Backdoor Collector at base of Rack (= Curva negra de la maqueta) -->
-              <rect x="60" y="318" width="200" height="94" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2.5"/>
-              <text x="160" y="342" fill="#fef2f2" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">COLECTOR INFERIOR EN RACK</text>
-              <text x="160" y="362" fill="#fde047" font-size="15" font-family="monospace" font-weight="bold" text-anchor="middle">T_foco = 55.0 °C (1.45 kW)</text>
-              <text x="160" y="382" fill="#fecaca" font-size="10" font-family="monospace" text-anchor="middle">(Equivale a la curva negra inferior</text>
-              <text x="160" y="396" fill="#fecaca" font-size="10" font-family="monospace" text-anchor="middle">de nuestra maqueta física)</text>
+              <rect x="310" y="315" width="160" height="90" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2.5"/>
+              <text x="390" y="340" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">COLECTOR INFERIOR</text>
+              <text x="390" y="362" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Calienta a Th = 48.0 °C</text>
+              <text x="390" y="384" fill="#fecaca" font-size="10.5" text-anchor="middle">(= Curva negra de maqueta)</text>
 
-              <!-- Dimension H = 1.50 m -->
-              <line x1="395" y1="68" x2="395" y2="375" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 3"/>
-              <polygon points="395,68 390,78 400,78" fill="#0f172a"/>
-              <polygon points="395,375 390,365 400,365" fill="#0f172a"/>
-              <rect x="335" y="195" width="120" height="44" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-              <text x="395" y="213" fill="#0f172a" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">ALTURA COLUMNA</text>
-              <text x="395" y="230" fill="#991b1b" font-size="13" font-family="monospace" font-weight="bold" text-anchor="middle">H = 1.50 m</text>
-
-              <!-- Primary Thermosyphon Loop (Path 1) -->
-              <path d="M 260 345 L 320 345 L 320 68 L 620 68 L 620 190 L 495 190 L 495 390 L 260 390 Z"
+              <path d="M 470 345 L 535 345 L 535 68 L 735 68 L 735 190 L 645 190 L 645 385 L 470 385 Z"
                     fill="none" stroke="#cbd5e1" stroke-width="18" stroke-linejoin="round"/>
               <path id="p1-pri-path"
-                    d="M 260 345 L 320 345 L 320 68 L 620 68 L 620 190 L 495 190 L 495 390 L 260 390 Z"
+                    d="M 470 345 L 535 345 L 535 68 L 735 68 L 735 190 L 645 190 L 645 385 L 470 385 Z"
                     fill="none" stroke="#dc2626" stroke-width="12" stroke-linejoin="round"/>
 
-              <!-- Brass T Air Purge Valve at Top Crest -->
-              <g transform="translate(455, 22)">
-                <rect x="0" y="34" width="40" height="20" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
-                <rect x="12" y="8" width="16" height="28" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.8"/>
-                <text x="20" y="2" fill="#78350f" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">RACOR PURGA EN "T" (3/8")</text>
-              </g>
+              <rect x="615" y="57" width="34" height="18" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+              <rect x="625" y="35" width="14" height="24" rx="2" fill="#d97706" stroke="#78350f" stroke-width="1.5"/>
+              <text x="632" y="26" fill="#78350f" font-size="11" font-weight="bold" text-anchor="middle">❶ PURGA EN "T" SUPERIOR</text>
 
-              <!-- Callouts on Primary Loop -->
-              <rect x="285" y="112" width="145" height="44" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-              <text x="357" y="129" fill="#991b1b" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">SUBIDA TERMOSIFÓN ↑</text>
-              <text x="357" y="146" fill="#dc2626" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">Th = 48.0 °C (Sin Bomba)</text>
+              <rect x="548" y="205" width="165" height="75" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <text x="630" y="227" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">ALTURA H = 1.50 m</text>
+              <text x="630" y="247" fill="#0f172a" font-size="12.5" font-weight="bold" text-anchor="middle">ΔP = 126.70 Pa</text>
+              <text x="630" y="266" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">Sube solo (0.00 W bomba)</text>
 
-              <rect x="440" y="280" width="145" height="44" rx="4" fill="#f0f9ff" stroke="#0284c7" stroke-width="1.5"/>
-              <text x="512" y="297" fill="#075985" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">RETORNO POR GRAVEDAD ↓</text>
-              <text x="512" y="314" fill="#0284c7" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">Tc = 23.0 °C (Más denso)</text>
+              <rect x="705" y="58" width="76" height="148" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+              <line x1="717" y1="83" x2="769" y2="83" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="717" y1="108" x2="769" y2="108" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="717" y1="133" x2="769" y2="133" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="717" y1="158" x2="769" y2="158" stroke="#38bdf8" stroke-width="2.5"/>
+              <line x1="717" y1="183" x2="769" y2="183" stroke="#38bdf8" stroke-width="2.5"/>
+              <text x="743" y="46" fill="#0284c7" font-size="11" font-weight="bold" text-anchor="middle">❸ INTERCAMBIADOR 5GDHC</text>
 
-              <!-- Plate Heat Exchanger 5GDHC -->
-              <rect x="585" y="55" width="82" height="150" rx="5" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
-              <line x1="597" y1="75" x2="655" y2="75" stroke="#94a3b8" stroke-width="2.5"/>
-              <line x1="597" y1="95" x2="655" y2="95" stroke="#94a3b8" stroke-width="2.5"/>
-              <line x1="597" y1="115" x2="655" y2="115" stroke="#94a3b8" stroke-width="2.5"/>
-              <line x1="597" y1="135" x2="655" y2="135" stroke="#94a3b8" stroke-width="2.5"/>
-              <line x1="597" y1="155" x2="655" y2="155" stroke="#94a3b8" stroke-width="2.5"/>
-              <line x1="597" y1="175" x2="655" y2="175" stroke="#94a3b8" stroke-width="2.5"/>
-              <text x="626" y="42" fill="#0f172a" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">INTERCAMBIADOR PLACAS</text>
-
-              <!-- Secondary Loop to University Hot Water Tank & Showers -->
               <path id="p1-sec-path"
-                    d="M 667 175 L 775 175 L 775 360 L 820 360 L 820 85 L 667 85 Z"
+                    d="M 781 170 L 865 170 L 865 365 L 915 365 L 915 88 L 781 88 Z"
                     fill="none" stroke="#0284c7" stroke-width="10" stroke-linejoin="round"/>
 
-              <!-- Right: Thermal Storage Tank & University Showers/Cafeteria Distribution -->
-              <rect x="780" y="65" width="150" height="335" rx="22" fill="url(#waterStrat)" stroke="#0f172a" stroke-width="2.5"/>
-              <!-- Internal heating coil visual -->
-              <path d="M 800 115 C 860 115, 910 130, 805 145 C 910 160, 860 175, 805 190 C 910 205, 860 220, 805 235" fill="none" stroke="#fef08a" stroke-width="4"/>
-              <rect x="794" y="80" width="122" height="44" rx="4" fill="#0f172a" fill-opacity="0.88"/>
-              <text x="855" y="98" fill="#38bdf8" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">TANQUE SANITARIO</text>
-              <text x="855" y="115" fill="#ffffff" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">AGUA A 42.0 °C</text>
+              <rect x="880" y="62" width="205" height="360" rx="16" fill="url(#waterStrat)" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="898" y="82" width="169" height="58" rx="6" fill="#0f172a" fill-opacity="0.9"/>
+              <text x="982" y="104" fill="#38bdf8" font-size="11" font-weight="bold" text-anchor="middle">USO EN EL EDIFICIO UTP</text>
+              <text x="982" y="126" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">DUCHAS Y COMEDOR</text>
 
-              <!-- Distribution Pipes to Cafeteria & Showers -->
-              <path d="M 930 105 L 1055 105 M 930 220 L 1055 220 M 930 335 L 1055 335" stroke="#dc2626" stroke-width="5"/>
-              <rect x="950" y="65" width="120" height="68" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-              <text x="1010" y="87" fill="#991b1b" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">DUCHAS GIMNASIO</text>
-              <text x="1010" y="105" fill="#0f172a" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">Agua Tibia 42 °C</text>
-              <text x="1010" y="122" fill="#15803d" font-size="9.5" font-family="monospace" font-weight="bold" text-anchor="middle">Ahorro: 100% Terma</text>
+              <rect x="898" y="162" width="169" height="86" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
+              <text x="982" y="184" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">AGUA PRECALENTADA</text>
+              <text x="982" y="212" fill="#dc2626" font-size="18" font-weight="bold" text-anchor="middle">18 °C → 42.0 °C</text>
+              <text x="982" y="234" fill="#15803d" font-size="11.5" font-weight="bold" text-anchor="middle">Recupera: 1,450 W</text>
 
-              <rect x="950" y="180" width="120" height="68" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-              <text x="1010" y="202" fill="#991b1b" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">COMEDOR / COCINA</text>
-              <text x="1010" y="220" fill="#0f172a" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">Lavado a 40 °C</text>
-              <text x="1010" y="237" fill="#15803d" font-size="9.5" font-family="monospace" font-weight="bold" text-anchor="middle">Precalentado gratis</text>
-
-              <rect x="950" y="295" width="120" height="82" rx="6" fill="#0f172a" stroke="#16a34a" stroke-width="2"/>
-              <text x="1010" y="317" fill="#4ade80" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">IMPACTO ECONÓMICO</text>
-              <text x="1010" y="340" fill="#ffffff" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">S/ 4,850 / año</text>
-              <text x="1010" y="360" fill="#86efac" font-size="10" font-family="monospace" text-anchor="middle">PUE baja: 1.78 → 1.24</text>
+              <rect x="898" y="272" width="169" height="120" rx="6" fill="#0f172a" fill-opacity="0.92"/>
+              <text x="982" y="298" fill="#4ade80" font-size="11.5" font-weight="bold" text-anchor="middle">BENEFICIO DIRECTO</text>
+              <text x="982" y="326" fill="#fde047" font-size="16" font-weight="bold" text-anchor="middle">S/ 4,850 / año</text>
+              <text x="982" y="350" fill="#e2e8f0" font-size="11" text-anchor="middle">Ahorra 34% en aire</text>
+              <text x="982" y="370" fill="#e2e8f0" font-size="11" text-anchor="middle">acondicionado y termas</text>
             </g>
 
-            <!-- ========================================================================= -->
-            <!-- SCENE 2: TRANSFORMADOR ELÉCTRICO Y VARIADORES -> RADIADOR ALETEADO AÉREO  -->
-            <!-- ========================================================================= -->
+            <!-- SCENE 2: SUBESTACIÓN Y TRANSFORMADOR EN FÁBRICA (H = 2.20 m, ΔT = 30°C) -->
             <g id="plant-scene-2" class="hidden">
-              <!-- High Voltage Transformer Core with ceramic bushings & cooling fins -->
-              <rect x="55" y="205" width="240" height="225" rx="6" fill="#334155" stroke="#0f172a" stroke-width="3"/>
-              <!-- Ceramic HV Bushings on top of transformer -->
-              <rect x="85" y="140" width="22" height="65" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
-              <rect x="160" y="140" width="22" height="65" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
-              <rect x="235" y="140" width="22" height="65" rx="4" fill="#b45309" stroke="#78350f" stroke-width="2"/>
-              <!-- Copper Windings inside Transformer -->
-              <rect x="75" y="235" width="55" height="125" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
-              <rect x="148" y="235" width="55" height="125" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
-              <rect x="220" y="235" width="55" height="125" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
-              <rect x="70" y="372" width="210" height="44" rx="4" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
-              <text x="175" y="391" fill="#fde047" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">SUBESTACIÓN / TRANSFORMADOR</text>
-              <text x="175" y="408" fill="#ffffff" font-size="11" font-family="monospace" text-anchor="middle">Núcleo a 65.0 °C • Disipa 2.80 kW</text>
+              <rect x="295" y="180" width="210" height="245" rx="6" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="325" y="120" width="22" height="60" rx="3" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+              <rect x="390" y="120" width="22" height="60" rx="3" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+              <rect x="455" y="120" width="22" height="60" rx="3" fill="#b45309" stroke="#78350f" stroke-width="2"/>
+              <rect x="315" y="205" width="48" height="105" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
+              <rect x="376" y="205" width="48" height="105" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
+              <rect x="437" y="205" width="48" height="105" rx="4" fill="#d97706" stroke="#fef08a" stroke-width="2"/>
 
-              <!-- Height H = 2.20 m to Overhead Finned Air Cooler -->
-              <line x1="370" y1="60" x2="370" y2="390" stroke="#0f172a" stroke-width="1.8" stroke-dasharray="6 3"/>
-              <rect x="310" y="195" width="120" height="44" rx="4" fill="#ffffff" stroke="#0f172a" stroke-width="1.5"/>
-              <text x="370" y="213" fill="#0f172a" font-size="10.5" font-family="monospace" font-weight="bold" text-anchor="middle">ELEVACIÓN TORRE</text>
-              <text x="370" y="230" fill="#991b1b" font-size="13" font-family="monospace" font-weight="bold" text-anchor="middle">H = 2.20 m</text>
+              <rect x="310" y="328" width="180" height="78" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2.5"/>
+              <text x="400" y="352" fill="#fde047" font-size="11.5" font-weight="bold" text-anchor="middle">❷ TRANSFORMADOR / VFD</text>
+              <text x="400" y="374" fill="#ffffff" font-size="13.5" font-weight="bold" text-anchor="middle">Calienta a Th = 56.0 °C</text>
+              <text x="400" y="393" fill="#fecaca" font-size="10.5" text-anchor="middle">(= Curva negra de maqueta)</text>
 
-              <!-- Primary Thermosyphon Loop rising to Overhead Finned Radiator Bank -->
-              <path d="M 280 380 L 450 380 L 450 65 L 885 65 L 885 395 L 280 395 Z"
+              <path d="M 490 365 L 550 365 L 550 68 L 840 68 L 840 395 L 490 395 Z"
                     fill="none" stroke="#cbd5e1" stroke-width="18" stroke-linejoin="round"/>
               <path id="p2-pri-path"
-                    d="M 280 380 L 450 380 L 450 65 L 885 65 L 885 395 L 280 395 Z"
+                    d="M 490 365 L 550 365 L 550 68 L 840 68 L 840 395 L 490 395 Z"
                     fill="none" stroke="#dc2626" stroke-width="12" stroke-linejoin="round"/>
 
-              <!-- Top Overhead Finned Heat Exchanger Bank (Aero-refrigerador pasivo por chimenea) -->
-              <rect x="520" y="38" width="300" height="90" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
-              <!-- 14 Vertical Cooling Fins -->
-              <g stroke="#38bdf8" stroke-width="3">
-                <line x1="540" y1="45" x2="540" y2="120"/><line x1="560" y1="45" x2="560" y2="120"/><line x1="580" y1="45" x2="580" y2="120"/>
-                <line x1="600" y1="45" x2="600" y2="120"/><line x1="620" y1="45" x2="620" y2="120"/><line x1="640" y1="45" x2="640" y2="120"/>
-                <line x1="660" y1="45" x2="660" y2="120"/><line x1="680" y1="45" x2="680" y2="120"/><line x1="700" y1="45" x2="700" y2="120"/>
-                <line x1="720" y1="45" x2="720" y2="120"/><line x1="740" y1="45" x2="740" y2="120"/><line x1="760" y1="45" x2="760" y2="120"/>
-                <line x1="780" y1="45" x2="780" y2="120"/><line x1="800" y1="45" x2="800" y2="120"/>
+              <rect x="595" y="45" width="215" height="82" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+              <g stroke="#38bdf8" stroke-width="3.5">
+                <line x1="615" y1="53" x2="615" y2="119"/><line x1="638" y1="53" x2="638" y2="119"/><line x1="661" y1="53" x2="661" y2="119"/>
+                <line x1="684" y1="53" x2="684" y2="119"/><line x1="707" y1="53" x2="707" y2="119"/><line x1="730" y1="53" x2="730" y2="119"/>
+                <line x1="753" y1="53" x2="753" y2="119"/><line x1="776" y1="53" x2="776" y2="119"/><line x1="795" y1="53" x2="795" y2="119"/>
               </g>
-              <text x="670" y="25" fill="#0f172a" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">BANCO RADIADOR ALETEADO SUPERIOR + RACOR PURGA "T"</text>
+              <text x="702" y="32" fill="#0284c7" font-size="11.5" font-weight="bold" text-anchor="middle">❶ y ❸ RADIADOR ALETEADO AÉREO + PURGA EN "T"</text>
 
-              <!-- Secondary Warm Air Duct to Factory Warehouse Heating -->
+              <rect x="585" y="195" width="220" height="85" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <text x="695" y="220" fill="#991b1b" font-size="12.5" font-weight="bold" text-anchor="middle">ALTURA H = 2.20 m</text>
+              <text x="695" y="242" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">ΔP = 247.34 Pascales</text>
+              <text x="695" y="264" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">Enfría a Tc = 26.0 °C sin motores</text>
+
               <path id="p2-sec-path"
-                    d="M 670 128 L 670 245 L 945 245 L 945 350 L 670 350 Z"
+                    d="M 810 92 L 895 92 L 895 360 L 840 360 Z"
                     fill="none" stroke="#f59e0b" stroke-width="9" stroke-dasharray="10 5" stroke-linejoin="round"/>
 
-              <rect x="545" y="175" width="250" height="55" rx="6" fill="#fef3c7" stroke="#d97706" stroke-width="2"/>
-              <text x="670" y="198" fill="#92400e" font-size="11.5" font-family="monospace" font-weight="bold" text-anchor="middle">AUTORREGULACIÓN FÍSICA AUTOMÁTICA</text>
-              <text x="670" y="216" fill="#78350f" font-size="10.5" font-family="monospace" text-anchor="middle">Más carga eléctrica → Mayor ΔT → Más caudal solo</text>
+              <rect x="880" y="62" width="205" height="360" rx="14" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
+              <text x="982" y="97" fill="#fbbf24" font-size="12" font-weight="bold" text-anchor="middle">PLANTA INDUSTRIAL</text>
+              <text x="982" y="118" fill="#ffffff" font-size="12" font-weight="bold" text-anchor="middle">(Ate / Lurín / Callao)</text>
 
-              <rect x="910" y="160" width="160" height="230" rx="8" fill="#0f172a" stroke="#f59e0b" stroke-width="2.5"/>
-              <text x="990" y="190" fill="#fbbf24" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">NAVE INDUSTRIAL</text>
-              <text x="990" y="210" fill="#ffffff" font-size="11" font-family="monospace" text-anchor="middle">(Ate / Lurín / Callao)</text>
-              <text x="990" y="248" fill="#4ade80" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">CERO AVERÍAS</text>
-              <text x="990" y="268" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">Sin bombas ni motores</text>
-              <text x="990" y="285" fill="#cbd5e1" font-size="10" font-family="monospace" text-anchor="middle">que puedan quemarse</text>
-              <text x="990" y="330" fill="#fde047" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">S/ 9,200 / año</text>
-              <text x="990" y="350" fill="#94a3b8" font-size="10" font-family="monospace" text-anchor="middle">Presión: 232.85 Pa</text>
+              <rect x="898" y="150" width="169" height="92" rx="6" fill="#ffffff"/>
+              <text x="982" y="175" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">CALOR DISIPADO SOLO</text>
+              <text x="982" y="203" fill="#dc2626" font-size="18" font-weight="bold" text-anchor="middle">2,800 W (2.8 kW)</text>
+              <text x="982" y="225" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">56.0 °C → 26.0 °C</text>
+
+              <text x="982" y="282" fill="#4ade80" font-size="13" font-weight="bold" text-anchor="middle">CERO FALLAS MECÁNICAS</text>
+              <text x="982" y="307" fill="#cbd5e1" font-size="11" text-anchor="middle">No usa bombas eléctricas</text>
+              <text x="982" y="325" fill="#cbd5e1" font-size="11" text-anchor="middle">que puedan quemarse.</text>
+              <text x="982" y="372" fill="#fde047" font-size="16" font-weight="bold" text-anchor="middle">Ahorro: S/ 9,200/año</text>
             </g>
 
-            <!-- ========================================================================= -->
-            <!-- SCENE 3: AGROINDUSTRIA -> PRECALENTADOR DE AGUA PARA CALDERA DE VAPOR     -->
-            <!-- ========================================================================= -->
+            <!-- SCENE 3: CALDERA AGROINDUSTRIAL (H = 2.80 m, ΔT = 30°C) -->
             <g id="plant-scene-3" class="hidden">
-              <!-- Left: Industrial Furnace / Refrigeration Condenser Hood -->
-              <polygon points="55,240 255,240 230,150 80,150" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
-              <rect x="130" y="55" width="50" height="95" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
-              <rect x="55" y="240" width="200" height="190" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
-              <!-- Flame / Heat inside Industrial Oven -->
-              <rect x="75" y="305" width="160" height="95" rx="8" fill="url(#fireGrad)" stroke="#fef08a" stroke-width="2"/>
-              <text x="155" y="340" fill="#0f172a" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">HORNO / CONDENSADOR</text>
-              <text x="155" y="362" fill="#0f172a" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">Efluente a 62.0 °C</text>
-              <text x="155" y="382" fill="#7f1d1d" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">Potencia: 3.60 kW</text>
+              <polygon points="295,225 485,225 460,140 320,140" fill="#475569" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="368" y="58" width="44" height="82" fill="#64748b" stroke="#0f172a" stroke-width="2"/>
+              <rect x="295" y="225" width="190" height="195" rx="6" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="312" y="292" width="156" height="108" rx="6" fill="url(#fireGrad)" stroke="#fef08a" stroke-width="2"/>
+              <text x="390" y="325" fill="#0f172a" font-size="11.5" font-weight="bold" text-anchor="middle">❷ HORNO / CONDENSADOR</text>
+              <text x="390" y="352" fill="#0f172a" font-size="14" font-weight="bold" text-anchor="middle">Calienta a Th = 54.0 °C</text>
+              <text x="390" y="376" fill="#7f1d1d" font-size="10.5" font-weight="bold" text-anchor="middle">(= Curva negra de maqueta)</text>
 
-              <!-- Primary Thermosyphon Loop around Exhaust Chimney (H = 2.80 m) -->
-              <path d="M 180 120 L 315 120 L 315 55 L 555 55 L 555 375 L 235 375 L 235 280 L 180 280 Z"
+              <path d="M 412 108 L 535 108 L 535 60 L 735 60 L 735 385 L 485 385 Z"
                     fill="none" stroke="#cbd5e1" stroke-width="18" stroke-linejoin="round"/>
               <path id="p3-pri-path"
-                    d="M 180 120 L 315 120 L 315 55 L 555 55 L 555 375 L 235 375 L 235 280 L 180 280 Z"
+                    d="M 412 108 L 535 108 L 535 60 L 735 60 L 735 385 L 485 385 Z"
                     fill="none" stroke="#dc2626" stroke-width="12" stroke-linejoin="round"/>
 
-              <rect x="335" y="185" width="185" height="58" rx="5" fill="#ffffff" stroke="#0f172a" stroke-width="1.8"/>
-              <text x="427" y="206" fill="#991b1b" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">COLUMNA H = 2.80 m</text>
-              <text x="427" y="226" fill="#0f172a" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">ΔP = 287.04 Pascales</text>
+              <text x="630" y="40" fill="#78350f" font-size="11.5" font-weight="bold" text-anchor="middle">❶ PURGA EN "T" A 2.80 METROS DE ALTURA</text>
 
-              <!-- Economizer Shell-and-Tube Preheater -->
-              <rect x="515" y="75" width="90" height="190" rx="12" fill="#334155" stroke="#0f172a" stroke-width="2.5"/>
-              <text x="560" y="62" fill="#0f172a" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">ECONOMIZADOR 5GDHC</text>
-              <text x="560" y="165" fill="#fde047" font-size="11" font-family="monospace" font-weight="bold" text-anchor="middle">Precalienta</text>
-              <text x="560" y="185" fill="#ffffff" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">18°C → 46.5°C</text>
+              <rect x="542" y="200" width="168" height="82" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <text x="626" y="225" fill="#991b1b" font-size="12.5" font-weight="bold" text-anchor="middle">ALTURA H = 2.80 m</text>
+              <text x="626" y="247" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">ΔP = 297.28 Pascales</text>
+              <text x="626" y="268" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">Retorna a Tc = 24.0 °C</text>
 
-              <!-- Secondary Feedwater Line into Horizontal Industrial Steam Boiler -->
+              <rect x="705" y="78" width="78" height="165" rx="10" fill="#1e293b" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="744" y="148" fill="#38bdf8" font-size="10.5" font-weight="bold" text-anchor="middle">❸ ECONOMIZ.</text>
+              <text x="744" y="168" fill="#ffffff" font-size="11" font-weight="bold" text-anchor="middle">5GDHC</text>
+
               <path id="p3-sec-path"
-                    d="M 605 120 L 755 120 L 755 245 L 980 245 L 980 385 L 605 385 Z"
+                    d="M 783 118 L 875 118 L 875 365 L 783 218 Z"
                     fill="none" stroke="#0284c7" stroke-width="10" stroke-linejoin="round"/>
 
-              <!-- Right: Horizontal Cylindrical Steam Boiler (Caldera Pirotubular Agroindustrial) -->
-              <rect x="720" y="175" width="330" height="185" rx="45" fill="url(#steelLight)" stroke="#0f172a" stroke-width="3"/>
-              <circle cx="775" cy="267" r="42" fill="#1e293b" stroke="#dc2626" stroke-width="3"/>
-              <circle cx="775" cy="267" r="20" fill="url(#fireGrad)"/>
-              <text x="915" y="235" fill="#0f172a" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">CALDERA AGROINDUSTRIAL</text>
-              <text x="915" y="258" fill="#991b1b" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">Recibe agua ya tibia a 46.5 °C</text>
-              <text x="915" y="282" fill="#15803d" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">Ahorra 22% de Gas / GLP</text>
-              <text x="915" y="310" fill="#0f172a" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">Ahorro: S/ 12,400 / año</text>
+              <rect x="855" y="62" width="230" height="360" rx="18" fill="#0f172a" stroke="#334155" stroke-width="2.5"/>
+              <text x="970" y="97" fill="#38bdf8" font-size="12" font-weight="bold" text-anchor="middle">CALDERA AGROINDUSTRIAL</text>
+              <text x="970" y="117" fill="#cbd5e1" font-size="11" text-anchor="middle">(Lácteos / Embotelladoras)</text>
+
+              <rect x="875" y="148" width="190" height="92" rx="6" fill="#ffffff"/>
+              <text x="970" y="172" fill="#0f172a" font-size="11" font-weight="bold" text-anchor="middle">AGUA ENTRA YA TIBIA</text>
+              <text x="970" y="201" fill="#dc2626" font-size="18" font-weight="bold" text-anchor="middle">18 °C → 46.5 °C</text>
+              <text x="970" y="224" fill="#15803d" font-size="11.5" font-weight="bold" text-anchor="middle">Ahorra: 3,600 W (3.6 kW)</text>
+
+              <text x="970" y="282" fill="#4ade80" font-size="13" font-weight="bold" text-anchor="middle">AHORRA 22% DE GAS / GLP</text>
+              <text x="970" y="307" fill="#cbd5e1" font-size="11" text-anchor="middle">La caldera quema menos</text>
+              <text x="970" y="325" fill="#cbd5e1" font-size="11" text-anchor="middle">combustible todo el día.</text>
+              <text x="970" y="372" fill="#fde047" font-size="16" font-weight="bold" text-anchor="middle">Ahorro: S/ 12,400/año</text>
             </g>
 
-            <!-- ========================================================================= -->
-            <!-- SCENE 4: HOSPITAL / VIVIENDA ALTOANDINA -> SUELO RADIANTE SIN ELECTRICIDAD-->
-            <!-- ========================================================================= -->
+            <!-- SCENE 4: HOSPITAL ALTOANDINO (H = 1.80 m, ΔT = 25°C) -->
             <g id="plant-scene-4" class="hidden">
-              <!-- Left: Lower Thermal Collector (Solar / Biomass / Waste Heat) -->
-              <polygon points="45,395 275,285 295,320 65,430" fill="#1e293b" stroke="#0284c7" stroke-width="3"/>
-              <line x1="65" y1="395" x2="275" y2="295" stroke="#ef4444" stroke-width="6"/>
-              <rect x="55" y="210" width="220" height="65" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2"/>
-              <text x="165" y="235" fill="#fde047" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">COLECTOR TÉRMICO INFERIOR</text>
-              <text x="165" y="256" fill="#ffffff" font-size="11" font-family="monospace" text-anchor="middle">Th = 46.0 °C • Cero Electricidad</text>
+              <rect x="295" y="270" width="195" height="150" rx="6" fill="#7f1d1d" stroke="#ef4444" stroke-width="2.5"/>
+              <text x="392" y="310" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">❷ COLECTOR TÉRMICO</text>
+              <text x="392" y="337" fill="#ffffff" font-size="14" font-weight="bold" text-anchor="middle">Calienta a Th = 46.0 °C</text>
+              <text x="392" y="361" fill="#fecaca" font-size="11" text-anchor="middle">(= Curva negra de maqueta)</text>
+              <text x="392" y="387" fill="#fde047" font-size="11" font-weight="bold" text-anchor="middle">100% Sin Red Eléctrica</text>
 
-              <!-- Primary Thermosyphon Loop rising into Hospital Building (H = 1.80 m) -->
-              <path d="M 275 295 L 365 295 L 365 75 L 545 75 L 545 405 L 85 405 Z"
-                    fill="none" stroke="#cbd5e1" stroke-width="16" stroke-linejoin="round"/>
+              <path d="M 490 310 L 545 310 L 545 72 L 730 72 L 730 390 L 490 390 Z"
+                    fill="none" stroke="#cbd5e1" stroke-width="18" stroke-linejoin="round"/>
               <path id="p4-pri-path"
-                    d="M 275 295 L 365 295 L 365 75 L 545 75 L 545 405 L 85 405 Z"
-                    fill="none" stroke="#dc2626" stroke-width="11" stroke-linejoin="round"/>
+                    d="M 490 310 L 545 310 L 545 72 L 730 72 L 730 390 L 490 390 Z"
+                    fill="none" stroke="#dc2626" stroke-width="12" stroke-linejoin="round"/>
 
-              <!-- Right: Andean Hospital / Clinic Building Cross-Section with Underfloor Serpentine Heating -->
-              <polygon points="480,115 775,35 1065,115" fill="#991b1b" stroke="#0f172a" stroke-width="2.5"/>
-              <rect x="500" y="115" width="545" height="315" fill="#f8fafc" stroke="#0f172a" stroke-width="3"/>
-              <!-- Red Cross Sign on Hospital -->
-              <rect x="745" y="55" width="60" height="48" rx="4" fill="#ffffff" stroke="#dc2626" stroke-width="2"/>
-              <rect x="768" y="63" width="14" height="32" fill="#dc2626"/>
-              <rect x="759" y="72" width="32" height="14" fill="#dc2626"/>
-              <text x="775" y="145" fill="#0f172a" font-size="14" font-family="monospace" font-weight="bold" text-anchor="middle">CENTRO DE SALUD ALTOANDINO (PUNO / CUSCO / HUANCAYO)</text>
+              <text x="635" y="48" fill="#78350f" font-size="11.5" font-weight="bold" text-anchor="middle">❶ PURGA EN "T" + ❸ INTERCAMBIADOR</text>
 
-              <!-- Underfloor Heating Serpentine Coil inside the Hospital Rooms -->
+              <rect x="555" y="195" width="162" height="82" rx="6" fill="#ffffff" stroke="#0f172a" stroke-width="2"/>
+              <text x="636" y="220" fill="#991b1b" font-size="12.5" font-weight="bold" text-anchor="middle">ALTURA H = 1.80 m</text>
+              <text x="636" y="242" fill="#0f172a" font-size="13" font-weight="bold" text-anchor="middle">ΔP = 145.65 Pascales</text>
+              <text x="636" y="263" fill="#15803d" font-size="11" font-weight="bold" text-anchor="middle">Retorna a Tc = 21.0 °C</text>
+
+              <polygon points="745,108 915,38 1085,108" fill="#991b1b" stroke="#0f172a" stroke-width="2.5"/>
+              <rect x="755" y="108" width="330" height="315" fill="#ffffff" stroke="#0f172a" stroke-width="2.5"/>
+              <text x="920" y="138" fill="#991b1b" font-size="13" font-weight="bold" text-anchor="middle">HOSPITAL ALTOANDINO (PUNO / CUSCO)</text>
+
               <path id="p4-sec-path"
-                    d="M 545 175 L 995 175 L 995 235 L 575 235 L 575 295 L 995 295 L 995 365 L 545 365 Z"
+                    d="M 730 168 L 1055 168 L 1055 225 L 785 225 L 785 280 L 1055 280 L 1055 340 L 730 340 Z"
                     fill="none" stroke="#ef4444" stroke-width="10" stroke-linejoin="round"/>
 
-              <rect x="615" y="188" width="330" height="36" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
-              <text x="780" y="211" fill="#991b1b" font-size="12" font-family="monospace" font-weight="bold" text-anchor="middle">PISO RADIANTE + AGUA SANITARIA A 40.5 °C</text>
+              <rect x="795" y="178" width="245" height="36" rx="4" fill="#fef2f2" stroke="#dc2626" stroke-width="1.5"/>
+              <text x="917" y="201" fill="#991b1b" font-size="12" font-weight="bold" text-anchor="middle">PISO RADIANTE A 40.5 °C (1,900 W)</text>
 
-              <rect x="615" y="310" width="330" height="44" rx="4" fill="#0f172a" stroke="#16a34a" stroke-width="2"/>
-              <text x="780" y="330" fill="#4ade80" font-size="11.5" font-family="monospace" font-weight="bold" text-anchor="middle">OPERA 24/7 AUNQUE HAYA APAGÓN ELÉCTRICO</text>
-              <text x="780" y="346" fill="#ffffff" font-size="10.5" font-family="monospace" text-anchor="middle">H = 1.80 m • ΔP = 143.91 Pa • Potencia: 1.90 kW</text>
+              <rect x="795" y="355" width="245" height="48" rx="5" fill="#0f172a"/>
+              <text x="917" y="376" fill="#4ade80" font-size="11.5" font-weight="bold" text-anchor="middle">FUNCIONA AUNQUE HAYA APAGÓN</text>
+              <text x="917" y="394" fill="#fde047" font-size="12" font-weight="bold" text-anchor="middle">Ahorro: S/ 6,300 / año</text>
             </g>
 
             <!-- Dynamic Animated Particles Overlay for Active Plant -->
@@ -822,33 +798,34 @@
         </div>
       </div>
 
-      <!-- BOTTOM PANEL: FULL EXPLANATION, NATIVE EQUATIONS & PROTOTYPE-TO-PLANT COMPARISON TABLE -->
+      <!-- BOTTOM PANEL: CLEAN 3-STEP CONNECTION WITH OUR MAQUETA + EXACT FORMULA + TABLE -->
       <div class="p-4 sm:p-6 bg-white grid grid-cols-1 lg:grid-cols-12 gap-6 items-center">
         
         <!-- Left (7 cols): Detailed Explanation & Equations -->
-        <div class="lg:col-span-7 space-y-3">
+        <div class="lg:col-span-7 space-y-2.5">
           <div class="flex items-center gap-2">
             <span id="sc-badge" class="px-3 py-1 text-xs font-extrabold uppercase rounded bg-red-100 text-red-800 border border-red-300">
-              CASO INDUSTRIAL 1 DE 4 • CENTROS DE DATOS Y TELECOMUNICACIONES
+              PLANTA 01 • SALA DE SERVIDORES (RACK 42U)
             </span>
           </div>
           <h4 id="sc-title" class="text-lg sm:text-xl font-black text-slate-900">
-            Recuperación de Calor en Salas de Servidores Universitarios y Bancarios (Racks 42U)
+            ¿Cómo se conecta exactamente nuestra maqueta con una Sala de Servidores?
           </h4>
-          <div id="sc-desc" class="text-sm text-slate-700 leading-relaxed space-y-2">
-            <p><strong>¿Dónde se instala?</strong> En cuartos de servidores de universidades (como la UTP), bancos y empresas en Lima. Un gabinete Rack 42U mide <strong>2.00 m de alto</strong> y disipa calor continuamente entre <strong>48 °C y 55 °C</strong>.</p>
-            <p><strong>¿Cómo opera en el plano superior?</strong> El agua fría entra por abajo al colector del servidor, se calienta a 48.0 °C, pierde densidad y <strong>sube sola 1.50 metros sin ninguna bomba</strong> hasta el intercambiador superior 5GDHC, donde precalienta agua potable de 18 °C a 42 °C para duchas y comedores del edificio.</p>
+          <div id="sc-desc" class="text-sm text-slate-700 leading-relaxed space-y-1">
+            <p>• <strong>Pieza ❷ (Abajo):</strong> La curva negra inferior de nuestra maqueta representa el <strong>Colector del Servidor (48.0 °C)</strong>.</p>
+            <p>• <strong>Pieza ❶ (Arriba):</strong> Al escalar la altura de <strong>0.34 m (maqueta)</strong> a <strong>1.50 m (rack real)</strong>, la presión boyante sube de <strong>28.72 Pa a 126.70 Pa</strong>.</p>
+            <p>• <strong>Pieza ❸ (Derecha):</strong> Esa presión mueve el agua sin bombas y entrega <strong>1,450 W</strong> para calentar agua de duchas y comedor a <strong>42.0 °C</strong>.</p>
           </div>
           <div id="sc-math" class="grid grid-cols-1 sm:grid-cols-2 gap-2.5 pt-1">
             <div class="math-box text-sm">
-              <span>Presión Boyante:</span>
-              <span class="math-var">ΔP</span> = (9.81)(1.50)(8.61) =
+              <span>Presión:</span>
+              <span class="math-var">ΔP</span> = (9.81)(1.50 m)(8.61) =
               <span class="math-res">126.70 Pa</span>
             </div>
             <div class="math-box text-sm">
-              <span>Calor Recuperado:</span>
-              <span class="math-var">Q̇</span> = <span class="math-var">ṁ</span>·<span class="math-var">C<sub>p</sub></span>·<span class="math-var">ΔT</span> =
-              <span class="math-res">1,450 W (1.45 kW)</span>
+              <span>Calor Útil:</span>
+              <span class="math-var">Q̇</span> = (0.01387 kg/s)(4180.6)(25 K) =
+              <span class="math-res">1,450 W</span>
             </div>
           </div>
         </div>
@@ -856,21 +833,26 @@
         <!-- Right (5 cols): Prototype vs Industrial Plant Table -->
         <div class="lg:col-span-5 border-2 border-slate-300 rounded-xl overflow-hidden shadow-sm">
           <div class="bg-slate-800 text-white px-3 py-2 text-xs font-bold uppercase tracking-wider">
-            Tabla de Escalamiento: Nuestra Maqueta vs. Planta Real
+            Comparación Directa: Nuestra Maqueta vs. Planta Real
           </div>
           <table class="w-full text-left border-collapse text-xs sm:text-sm">
             <thead>
               <tr class="bg-slate-100 border-b border-slate-300 text-slate-800">
                 <th class="p-2.5 font-bold">Parámetro Físico</th>
                 <th class="p-2.5 font-bold text-center">Maqueta UTP</th>
-                <th class="p-2.5 font-bold text-center text-red-800">Planta Seleccionada</th>
+                <th class="p-2.5 font-bold text-center text-red-800">En Esta Planta Real</th>
               </tr>
             </thead>
             <tbody class="divide-y divide-slate-200 font-mono">
               <tr>
                 <td class="p-2 font-sans font-semibold text-slate-700">Altura vertical (H)</td>
                 <td class="p-2 text-center">0.34 m</td>
-                <td id="tbl-sc-h" class="p-2 text-center font-bold text-slate-900">1.50 m</td>
+                <td id="tbl-sc-h" class="p-2 text-center font-bold text-slate-900">1.50 m (4.4x maqueta)</td>
+              </tr>
+              <tr>
+                <td class="p-2 font-sans font-semibold text-slate-700">Resta densidades (Δρ)</td>
+                <td class="p-2 text-center">8.61 kg/m³</td>
+                <td id="tbl-sc-drho" class="p-2 text-center font-bold text-slate-900">8.61 kg/m³ (48°C / 23°C)</td>
               </tr>
               <tr>
                 <td class="p-2 font-sans font-semibold text-slate-700">Presión boyante (ΔP)</td>
@@ -885,7 +867,7 @@
               <tr>
                 <td class="p-2 font-sans font-semibold text-slate-700">Gasto en bombas</td>
                 <td class="p-2 text-center">0.00 W</td>
-                <td class="p-2 text-center font-bold text-emerald-700">0.00 W (Pasivo)</td>
+                <td class="p-2 text-center font-bold text-emerald-700">0.00 W (100% Pasivo)</td>
               </tr>
             </tbody>
           </table>
@@ -1261,159 +1243,107 @@
 
     const plantScenarios = {
       1: {
-        diagramTitle: "PLANO P&ID 01: RECUPERACIÓN DE CALOR EN SALA DE SERVIDORES (RACK 42U - LIMA)",
-        hVal: "H = 1.50 m",
-        srcTag: "RACK SERVIDOR 42U",
-        srcTemp: "T_foco = 55.0 °C",
-        srcKw: "Calor Residual: 1.45 kW",
-        thLbl: "Th = 48.0 °C",
-        tcLbl: "Tc = 23.0 °C",
-        useTitle: "AGUA SANITARIA",
-        useTemp: "42.0 °C",
-        useFlow: "Entra fría a 18.0 °C",
-        useSave: "S/ 4,850 / año",
-        useCo2: "-1.8 Ton CO₂/año",
-        badge: "CASO INDUSTRIAL 1 DE 4 • CENTROS DE DATOS Y TELECOMUNICACIONES",
-        title: "Recuperación de Calor en Salas de Servidores Universitarios y Bancarios (Racks 42U)",
+        diagramTitle: "PLANO P&ID 01: RECUPERACIÓN DE CALOR EN SALA DE SERVIDORES (RACK 42U) → DUCHAS Y COMEDOR UTP",
+        badge: "PLANTA 01 • SALA DE SERVIDORES (RACK 42U)",
+        title: "¿Cómo se conecta exactamente nuestra maqueta con una Sala de Servidores?",
         desc: `
-          <p><strong>¿Dónde se instala?</strong> En cuartos de servidores de universidades (como la UTP), bancos y empresas en Lima. Un gabinete Rack 42U mide <strong>2.00 m de alto</strong> y disipa calor continuamente entre <strong>48 °C y 55 °C</strong>.</p>
-          <p><strong>¿Cómo opera en el gráfico P&ID?</strong> El agua fría entra por abajo al colector del servidor, se calienta a 48.0 °C, pierde densidad y <strong>sube sola 1.50 metros sin ninguna bomba</strong> hasta el intercambiador superior 5GDHC, donde precalienta agua potable de 18 °C a 42 °C para servicios del edificio.</p>
+          <p>• <strong>Pieza ❷ (Abajo):</strong> La curva negra inferior de nuestra maqueta representa el <strong>Colector del Servidor (48.0 °C)</strong>.</p>
+          <p>• <strong>Pieza ❶ (Arriba):</strong> Al escalar la altura de <strong>0.34 m (maqueta)</strong> a <strong>1.50 m (rack real)</strong>, la presión boyante sube de <strong>28.72 Pa a 126.70 Pa</strong>.</p>
+          <p>• <strong>Pieza ❸ (Derecha):</strong> Esa presión mueve el agua sin bombas y entrega <strong>1,450 W</strong> para calentar agua de duchas y comedor a <strong>42.0 °C</strong>.</p>
         `,
         math: `
           <div class="math-box text-sm">
-            <span>Presión Boyante en Rack:</span>
-            <span class="math-var">ΔP<sub>real</sub></span> <span>=</span>
-            <span class="math-var">g</span> · <span class="math-var">H</span> · (<span class="math-var">ρ<sub>c</sub></span> − <span class="math-var">ρ<sub>h</sub></span>)
-            <span>= (9.81)(1.50 m)(8.61) =</span>
+            <span>Presión:</span>
+            <span class="math-var">ΔP</span> = (9.81)(1.50 m)(8.61) =
             <span class="math-res">126.70 Pa</span>
           </div>
           <div class="math-box text-sm">
-            <span>Calor Recuperado por Rack:</span>
-            <span class="math-var">Q̇<sub>útil</sub></span> <span>=</span>
-            <span class="math-var">ṁ</span> · <span class="math-var">C<sub>p</sub></span> · <span class="math-var">ΔT</span>
-            <span>= (0.0139 kg/s)(4180.6)(25 K) =</span>
-            <span class="math-res">1,450 W (1.45 kW)</span>
+            <span>Calor Útil:</span>
+            <span class="math-var">Q̇</span> = (0.01387 kg/s)(4180.6)(25 K) =
+            <span class="math-res">1,450 W</span>
           </div>
         `,
-        tblH: "1.50 m",
+        tblH: "1.50 m (4.4x maqueta)",
+        tblDrho: "8.61 kg/m³ (48°C / 23°C)",
         tblDp: "126.70 Pa",
         tblQ: "1,450 W (1.45 kW)"
       },
       2: {
-        diagramTitle: "PLANO P&ID 02: ENFRIAMIENTO PASIVO DE TRANSFORMADORES Y TABLEROS EN PLANTA (ATE / LURÍN)",
-        hVal: "H = 2.20 m",
-        srcTag: "TRANSFORMADOR / VFD",
-        srcTemp: "T_foco = 65.0 °C",
-        srcKw: "Calor Disipado: 2.80 kW",
-        thLbl: "Th = 56.0 °C",
-        tcLbl: "Tc = 26.0 °C",
-        useTitle: "CALEFACCIÓN PLANTA",
-        useTemp: "48.0 °C",
-        useFlow: "Retorno a 22.0 °C",
-        useSave: "S/ 9,200 / año",
-        useCo2: "Cero Paradas por Falla",
-        badge: "CASO INDUSTRIAL 2 DE 4 • PLANTAS MANUFACTURERAS Y SUBESTACIONES",
-        title: "Refrigeración Autónoma de Transformadores y Variadores de Potencia sin Riesgo de Falla",
+        diagramTitle: "PLANO P&ID 02: ENFRIAMIENTO PASIVO DE TRANSFORMADORES Y VARIADORES EN FÁBRICA (ATE / LURÍN)",
+        badge: "PLANTA 02 • SUBESTACIÓN ELÉCTRICA EN FÁBRICA",
+        title: "¿Cómo se conecta exactamente nuestra maqueta con un Transformador Industrial?",
         desc: `
-          <p><strong>¿Dónde se instala?</strong> En plantas textiles, plásticas y metalmecánicas en Lima (Ate, Lurín, Callao). Los tableros de variadores y transformadores operan a <strong>55 °C – 65 °C</strong>; si una bomba eléctrica se quema, toda la fábrica se detiene.</p>
-          <p><strong>¿Cómo opera en el gráfico P&ID?</strong> Con una columna vertical de <strong>H = 2.20 m</strong> y un salto térmico de 30 °C, el anillo termosifónico genera <strong>232.8 Pa</strong> de presión natural. Si la máquina trabaja al 100 % y calienta más, el agua acelera sola su velocidad sin motores ni sensores.</p>
+          <p>• <strong>Pieza ❷ (Abajo):</strong> La curva negra inferior de nuestra maqueta representa la <strong>Chaqueta del Transformador (56.0 °C)</strong>.</p>
+          <p>• <strong>Pieza ❶ (Arriba):</strong> Con una columna vertical de <strong>2.20 m</strong> y ΔT = 30 °C (Δρ = 11.46 kg/m³), la presión boyante sube a <strong>247.34 Pa</strong>.</p>
+          <p>• <strong>Pieza ❸ (Derecha):</strong> El radiador aleteado superior disipa <strong>2,800 W</strong> sin motores ni bombas eléctricas que puedan quemarse.</p>
         `,
         math: `
           <div class="math-box text-sm">
-            <span>Presión Boyante en Planta:</span>
-            <span class="math-var">ΔP<sub>real</sub></span> <span>=</span>
-            <span class="math-var">g</span> · <span class="math-var">H</span> · (<span class="math-var">ρ<sub>c</sub></span> − <span class="math-var">ρ<sub>h</sub></span>)
-            <span>= (9.81)(2.20 m)(10.79) =</span>
-            <span class="math-res">232.85 Pa</span>
+            <span>Presión:</span>
+            <span class="math-var">ΔP</span> = (9.81)(2.20 m)(11.46) =
+            <span class="math-res">247.34 Pa</span>
           </div>
           <div class="math-box text-sm">
-            <span>Potencia Disipada sin Bombas:</span>
-            <span class="math-var">Q̇<sub>útil</sub></span> <span>=</span>
-            <span class="math-var">ṁ</span> · <span class="math-var">C<sub>p</sub></span> · <span class="math-var">ΔT</span>
-            <span>= (0.0223 kg/s)(4181)(30 K) =</span>
-            <span class="math-res">2,800 W (2.80 kW)</span>
+            <span>Calor Disipado:</span>
+            <span class="math-var">Q̇</span> = (0.02232 kg/s)(4181)(30 K) =
+            <span class="math-res">2,800 W</span>
           </div>
         `,
-        tblH: "2.20 m",
-        tblDp: "232.85 Pa",
+        tblH: "2.20 m (6.5x maqueta)",
+        tblDrho: "11.46 kg/m³ (56°C / 26°C)",
+        tblDp: "247.34 Pa",
         tblQ: "2,800 W (2.80 kW)"
       },
       3: {
-        diagramTitle: "PLANO P&ID 03: PRECALENTAMIENTO DE AGUA DE CALDERA EN AGROINDUSTRIA Y LÁCTEOS",
-        hVal: "H = 2.80 m",
-        srcTag: "CONDENSADOR / HORNO",
-        srcTemp: "T_foco = 62.0 °C",
-        srcKw: "Efluente Térmico: 3.60 kW",
-        thLbl: "Th = 54.0 °C",
-        tcLbl: "Tc = 24.0 °C",
-        useTitle: "ALIMENTACIÓN CALDERA",
-        useTemp: "46.5 °C",
-        useFlow: "Agua red entra a 18 °C",
-        useSave: "S/ 12,400 / año",
-        useCo2: "-4.5 Ton CO₂ (Ahorro GLP)",
-        badge: "CASO INDUSTRIAL 3 DE 4 • AGROINDUSTRIA Y PLANTAS DE ALIMENTOS",
-        title: "Precalentamiento Pasivo de Agua de Alimentación para Calderas y Lavado Industrial",
+        diagramTitle: "PLANO P&ID 03: PRECALENTAMIENTO DE AGUA DE CALDERA EN PLANTA AGROINDUSTRIAL Y LÁCTEA",
+        badge: "PLANTA 03 • CALDERA AGROINDUSTRIAL",
+        title: "¿Cómo se conecta exactamente nuestra maqueta con una Caldera Agroindustrial?",
         desc: `
-          <p><strong>¿Dónde se instala?</strong> En plantas agroexportadoras, lácteas y embotelladoras de la costa peruana. Los condensadores frigoríficos y hornos botan calor residual a 50 °C – 60 °C mientras las calderas queman gas para calentar agua fría desde 18 °C.</p>
-          <p><strong>¿Cómo opera en el gráfico P&ID?</strong> El bucle termosifónico de <strong>H = 2.80 m</strong> captura ese calor residual y lo lleva al intercambiador superior para entregar el agua precalentada a <strong>46.5 °C</strong> antes de que entre a la caldera, reduciendo el consumo de gas natural o GLP en un 22 %.</p>
+          <p>• <strong>Pieza ❷ (Abajo):</strong> La curva negra de nuestra maqueta representa el <strong>Colector de Horno/Condensador (54.0 °C)</strong>.</p>
+          <p>• <strong>Pieza ❶ (Arriba):</strong> Al subir la columna a <strong>2.80 m</strong> con ΔT = 30 °C (Δρ = 10.82 kg/m³), la presión boyante alcanza <strong>297.28 Pa</strong>.</p>
+          <p>• <strong>Pieza ❸ (Derecha):</strong> El economizador precalienta el agua de <strong>18 °C a 46.5 °C</strong> antes de entrar a la caldera, ahorrando <strong>3,600 W (22% de GLP)</strong>.</p>
         `,
         math: `
           <div class="math-box text-sm">
-            <span>Presión Boyante en Columna:</span>
-            <span class="math-var">ΔP<sub>real</sub></span> <span>=</span>
-            <span class="math-var">g</span> · <span class="math-var">H</span> · (<span class="math-var">ρ<sub>c</sub></span> − <span class="math-var">ρ<sub>h</sub></span>)
-            <span>= (9.81)(2.80 m)(10.45) =</span>
-            <span class="math-res">287.04 Pa</span>
+            <span>Presión:</span>
+            <span class="math-var">ΔP</span> = (9.81)(2.80 m)(10.82) =
+            <span class="math-res">297.28 Pa</span>
           </div>
           <div class="math-box text-sm">
-            <span>Ahorro Térmico en Caldera:</span>
-            <span class="math-var">Q̇<sub>ahorro</sub></span> <span>=</span>
-            <span class="math-var">ṁ</span> · <span class="math-var">C<sub>p</sub></span> · <span class="math-var">ΔT</span>
-            <span>= (0.0287 kg/s)(4180)(30 K) =</span>
-            <span class="math-res">3,600 W (3.60 kW)</span>
+            <span>Ahorro Caldera:</span>
+            <span class="math-var">Q̇</span> = (0.02871 kg/s)(4180)(30 K) =
+            <span class="math-res">3,600 W</span>
           </div>
         `,
-        tblH: "2.80 m",
-        tblDp: "287.04 Pa",
+        tblH: "2.80 m (8.2x maqueta)",
+        tblDrho: "10.82 kg/m³ (54°C / 24°C)",
+        tblDp: "297.28 Pa",
         tblQ: "3,600 W (3.60 kW)"
       },
       4: {
-        diagramTitle: "PLANO P&ID 04: CALEFACCIÓN Y AGUA CALIENTE SIN ELECTRICIDAD EN HOSPITALES Y ZONAS ALTOANDINAS",
-        hVal: "H = 1.80 m",
-        srcTag: "COLECTOR TÉRMICO",
-        srcTemp: "T_foco = 52.0 °C",
-        srcKw: "Aporte Térmico: 1.90 kW",
-        thLbl: "Th = 46.0 °C",
-        tcLbl: "Tc = 21.0 °C",
-        useTitle: "RED HOSPITAL / HOTEL",
-        useTemp: "40.5 °C",
-        useFlow: "Operación 100% Autónoma",
-        useSave: "S/ 6,300 / año",
-        useCo2: "Opera sin Red Eléctrica",
-        badge: "CASO INDUSTRIAL 4 DE 4 • HOSPITALES, HOTELES Y ZONAS ALTOANDINAS",
-        title: "Redes de Agua Caliente Sanitaria y Climatización 5GDHC Cero Consumo Eléctrico",
+        diagramTitle: "PLANO P&ID 04: CALEFACCIÓN POR PISO RADIANTE SIN ELECTRICIDAD EN HOSPITAL ALTOANDINO",
+        badge: "PLANTA 04 • CENTRO DE SALUD ALTOANDINO (PUNO / CUSCO)",
+        title: "¿Cómo se conecta exactamente nuestra maqueta con un Hospital Altoandino?",
         desc: `
-          <p><strong>¿Dónde se instala?</strong> En clínicas, hospitales, hoteles y viviendas en zonas altoandinas del Perú (Cusco, Puno, Huancayo, Arequipa) donde los cortes eléctricos o el alto costo de bombeo dificultan la calefacción continua.</p>
-          <p><strong>¿Cómo opera en el gráfico P&ID?</strong> Al situar el tanque e intercambiador <strong>1.80 m por encima</strong> del colector inferior, la diferencia de densidades mantiene la circulación de agua caliente las 24 horas de manera silenciosa y sin gastar un solo watt de electricidad.</p>
+          <p>• <strong>Pieza ❷ (Abajo):</strong> La curva negra de nuestra maqueta representa el <strong>Colector Térmico Inferior (46.0 °C)</strong>.</p>
+          <p>• <strong>Pieza ❶ (Arriba):</strong> Con un desnivel de <strong>1.80 m</strong> hacia el piso del hospital y ΔT = 25 °C (Δρ = 8.25 kg/m³), genera <strong>145.65 Pa</strong>.</p>
+          <p>• <strong>Pieza ❸ (Derecha):</strong> Mantiene el piso radiante y agua sanitaria a <strong>40.5 °C (1,900 W)</strong> las 24 horas aunque haya apagón eléctrico.</p>
         `,
         math: `
           <div class="math-box text-sm">
-            <span>Presión Boyante Autónoma:</span>
-            <span class="math-var">ΔP<sub>real</sub></span> <span>=</span>
-            <span class="math-var">g</span> · <span class="math-var">H</span> · (<span class="math-var">ρ<sub>c</sub></span> − <span class="math-var">ρ<sub>h</sub></span>)
-            <span>= (9.81)(1.80 m)(8.15) =</span>
-            <span class="math-res">143.91 Pa</span>
+            <span>Presión:</span>
+            <span class="math-var">ΔP</span> = (9.81)(1.80 m)(8.25) =
+            <span class="math-res">145.65 Pa</span>
           </div>
           <div class="math-box text-sm">
-            <span>Calor Entregado a Red:</span>
-            <span class="math-var">Q̇<sub>útil</sub></span> <span>=</span>
-            <span class="math-var">ṁ</span> · <span class="math-var">C<sub>p</sub></span> · <span class="math-var">ΔT</span>
-            <span>= (0.0182 kg/s)(4180)(25 K) =</span>
-            <span class="math-res">1,900 W (1.90 kW)</span>
+            <span>Calor Hospital:</span>
+            <span class="math-var">Q̇</span> = (0.01818 kg/s)(4180.6)(25 K) =
+            <span class="math-res">1,900 W</span>
           </div>
         `,
-        tblH: "1.80 m",
-        tblDp: "143.91 Pa",
+        tblH: "1.80 m (5.3x maqueta)",
+        tblDrho: "8.25 kg/m³ (46°C / 21°C)",
+        tblDp: "145.65 Pa",
         tblQ: "1,900 W (1.90 kW)"
       }
     };
@@ -1431,7 +1361,6 @@
           sceneG.classList.add('hidden');
         }
       }
-      // Switch active SVG animation paths to the selected unique plant schematic
       pidPriPath = document.getElementById(`p${id}-pri-path`);
       pidSecPath = document.getElementById(`p${id}-sec-path`);
       pidPriLen = pidPriPath.getTotalLength();
@@ -1445,6 +1374,7 @@
       document.getElementById('sc-desc').innerHTML = sc.desc;
       document.getElementById('sc-math').innerHTML = sc.math;
       document.getElementById('tbl-sc-h').textContent = sc.tblH;
+      document.getElementById('tbl-sc-drho').textContent = sc.tblDrho;
       document.getElementById('tbl-sc-dp').textContent = sc.tblDp;
       document.getElementById('tbl-sc-q').textContent = sc.tblQ;
     }
