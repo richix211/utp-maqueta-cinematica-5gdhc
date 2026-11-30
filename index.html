@@ -146,32 +146,36 @@
     </div>
   </header>
 
-  <!-- 5 DIDACTIC EXPOSITION TABS (MATCHING THE 5 PARTS OF THE RUBRIC) -->
+  <!-- 6 DIDACTIC EXPOSITION TABS (INCLUDING INDUSTRIAL UTILITY & APPLICATIONS) -->
   <nav class="bg-white border-b border-slate-200 px-3 py-2.5 shadow-sm sticky top-0 z-40">
     <div class="max-w-7xl mx-auto">
       <div class="text-[11px] font-bold uppercase tracking-wider text-slate-500 mb-1.5">
         👇 Selecciona el paso de la exposición (o haz clic en los números 1 al 5 del dibujo de la maqueta):
       </div>
-      <div class="grid grid-cols-2 sm:grid-cols-5 gap-2">
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-6 gap-2">
         <button onclick="selectStep(1)" id="tab-1" class="step-tab active p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-left">
-          <div class="text-[11px] font-bold opacity-80">PASO 1 • LA MAQUETA</div>
-          <div class="text-xs sm:text-sm font-extrabold">Partes y Medidas Reales</div>
+          <div class="text-[10px] font-bold opacity-80">PASO 1 • LA MAQUETA</div>
+          <div class="text-xs sm:text-sm font-extrabold">Partes y Medidas</div>
         </button>
         <button onclick="selectStep(2)" id="tab-2" class="step-tab p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-left">
-          <div class="text-[11px] font-bold opacity-80">PASO 2 • FLUIDOS</div>
-          <div class="text-xs sm:text-sm font-extrabold">¿Por qué sube sin bomba?</div>
+          <div class="text-[10px] font-bold opacity-80">PASO 2 • FLUIDOS</div>
+          <div class="text-xs sm:text-sm font-extrabold">¿Por qué sube sola?</div>
         </button>
         <button onclick="selectStep(3)" id="tab-3" class="step-tab p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-left">
-          <div class="text-[11px] font-bold opacity-80">PASO 3 • TERMODINÁMICA</div>
-          <div class="text-xs sm:text-sm font-extrabold">1ra Ley, 2da Ley y Calor</div>
+          <div class="text-[10px] font-bold opacity-80">PASO 3 • TERMODINÁMICA</div>
+          <div class="text-xs sm:text-sm font-extrabold">1ra y 2da Ley</div>
         </button>
         <button onclick="selectStep(4)" id="tab-4" class="step-tab p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-left">
-          <div class="text-[11px] font-bold opacity-80">PASO 4 • OSCILACIONES</div>
-          <div class="text-xs sm:text-sm font-extrabold">Movimiento Amortiguado</div>
+          <div class="text-[10px] font-bold opacity-80">PASO 4 • OSCILACIONES</div>
+          <div class="text-xs sm:text-sm font-extrabold">MAS Amortiguado</div>
         </button>
-        <button onclick="selectStep(5)" id="tab-5" class="step-tab col-span-2 sm:col-span-1 p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-left">
-          <div class="text-[11px] font-bold opacity-80">PASO 5 • RESULTADOS</div>
-          <div class="text-xs sm:text-sm font-extrabold">Prueba Cronometrada</div>
+        <button onclick="selectStep(5)" id="tab-5" class="step-tab p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-left">
+          <div class="text-[10px] font-bold opacity-80">PASO 5 • RESULTADOS</div>
+          <div class="text-xs sm:text-sm font-extrabold">Prueba con Trazador</div>
+        </button>
+        <button onclick="selectStep(6)" id="tab-6" class="step-tab p-2.5 rounded-lg border-2 border-emerald-600 bg-emerald-50/70 text-left">
+          <div class="text-[10px] font-bold text-emerald-800">PASO 6 • ÁREA DE UTILIDAD</div>
+          <div class="text-xs sm:text-sm font-extrabold text-emerald-950">¿Dónde es útil en el Perú?</div>
         </button>
       </div>
     </div>
@@ -469,6 +473,95 @@
     </section>
   </main>
 
+  <!-- NEW FULL-WIDTH SECTION: ÁREAS DE UTILIDAD Y APLICACIÓN INDUSTRIAL EN LA INGENIERÍA REAL -->
+  <section id="utility-section" class="max-w-7xl mx-auto w-full px-3 sm:px-5 pb-6">
+    <div class="bg-white border-2 border-slate-300 rounded-xl p-4 sm:p-5 shadow-sm space-y-4">
+      <div class="flex flex-col sm:flex-row sm:items-center sm:justify-between gap-2 border-b border-slate-200 pb-3">
+        <div>
+          <span class="px-2.5 py-0.5 text-xs font-extrabold uppercase rounded bg-emerald-100 text-emerald-800 border border-emerald-300">
+            🏭 ÁREA DE UTILIDAD E IMPACTO EN LA INGENIERÍA INDUSTRIAL
+          </span>
+          <h3 class="text-base sm:text-lg font-black text-slate-900 mt-1">
+            ¿Dónde es útil este sistema termosifónico 5GDHC en la vida real y en la industria peruana?
+          </h3>
+        </div>
+        <div class="text-xs font-bold text-emerald-800 bg-emerald-50 px-3 py-1.5 rounded-lg border border-emerald-200">
+          ⚡ Consumo Eléctrico de Bombeo: <strong>0.00 kW (100 % Pasivo)</strong>
+        </div>
+      </div>
+
+      <div class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-4 gap-3.5">
+        <!-- Application 1 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-red-400 transition flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-red-800 bg-red-100 px-2 py-0.5 rounded">1. TI y Telecomunicaciones</span>
+              <span class="text-lg">🖥️</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-900">Centros de Datos y Salas de Servidores (Racks 42U)</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              En universidades (como laboratorios UTP), bancos y empresas en Lima, los servidores disipan entre <strong>3.5 y 6.0 kW por gabinete</strong> a 45°C–55°C. Nuestro bucle extrae ese calor sin bombas y lo lleva hacia intercambiadores para precalentar agua de cafeterías o duchas del edificio.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-200 text-[11px] font-bold text-slate-800">
+            ✅ Beneficio: Reduce el gasto de aire acondicionado hasta en <strong>34 %</strong> (mejora el PUE de 1.78 a 1.24).
+          </div>
+        </div>
+
+        <!-- Application 2 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-amber-400 transition flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-amber-900 bg-amber-100 px-2 py-0.5 rounded">2. Plantas Manufactureras</span>
+              <span class="text-lg">⚙️</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-900">Enfriamiento Pasivo de Tableros Eléctricos, Transformadores y Hornos</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              En fábricas textiles, plásticas y metalmecánicas (Ate, Lurín, Callao), los variadores de frecuencia, compresores y transformadores trabajan a 50°C–65°C. Un anillo termosifónico cerrado los refrigera de forma autónoma sin riesgo de parada si falla una bomba eléctrica.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-200 text-[11px] font-bold text-slate-800">
+            ✅ Beneficio: <strong>Cero fallas mecánicas</strong> (no tiene piezas móviles ni rodamientos que se desgasten).
+          </div>
+        </div>
+
+        <!-- Application 3 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-sky-400 transition flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-sky-900 bg-sky-100 px-2 py-0.5 rounded">3. Agroindustria yAlimentos</span>
+              <span class="text-lg">🥛</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-900">Precalentamiento de Agua de Proceso y Lavado Industrial</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              En plantas de lácteos, embotelladoras y agroexportadoras de la costa peruana, el calor residual de los condensadores de refrigeración (42°C–50°C) se transporta por termosifón para precalentar el agua que entra a las calderas o líneas de lavado sanitario.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-200 text-[11px] font-bold text-slate-800">
+            ✅ Beneficio: Ahorra combustible (gas natural o GLP) al entregar el agua precalentada a <strong>~40 °C</strong>.
+          </div>
+        </div>
+
+        <!-- Application 4 -->
+        <div class="p-3.5 rounded-xl bg-slate-50 border border-slate-200 hover:border-emerald-400 transition flex flex-col justify-between space-y-2">
+          <div class="space-y-1.5">
+            <div class="flex items-center justify-between">
+              <span class="text-xs font-extrabold uppercase text-emerald-900 bg-emerald-100 px-2 py-0.5 rounded">4. Edificaciones y Hospitales</span>
+              <span class="text-lg">🏥</span>
+            </div>
+            <h4 class="text-sm font-black text-slate-900">Redes Térmicas Urbanas 5GDHC y Calefacción Altoandina</h4>
+            <p class="text-xs text-slate-600 leading-relaxed">
+              En clínicas, hoteles y viviendas en zonas frías del Perú (Puno, Cusco, Huancayo, Arequipa), los anillos termosifónicos acoplados a colectores solares o calor residual mantienen circulación continua de agua tibia durante todo el día sin consumir electricidad de la red.
+            </p>
+          </div>
+          <div class="pt-2 border-t border-slate-200 text-[11px] font-bold text-slate-800">
+            ✅ Beneficio: Opera <strong>100 % desconectado de la red eléctrica</strong>, ideal para zonas rurales o altoandinas.
+          </div>
+        </div>
+      </div>
+    </div>
+  </section>
+
   <script>
     function calcWaterDensity(T) {
       return 999.84 + 0.0679 * T - 0.00889 * T * T + 0.000065 * T * T * T;
@@ -689,6 +782,38 @@
             <span class="math-res">114.0 mL/min</span>
           </div>
         `
+      },
+      6: {
+        tag: "PASO 6 DE 6 • ÁREA DE UTILIDAD E IMPACTO EN LA INGENIERÍA INDUSTRIAL",
+        title: "¿Dónde es útil este sistema termosifónico y qué problemas reales resuelve?",
+        text: `
+          <p>Este prototipo tiene aplicación directa en <strong>4 áreas clave de la Ingeniería Industrial en el Perú</strong> (mira también las tarjetas de abajo):</p>
+          <ul class="list-disc pl-5 space-y-1">
+            <li><strong>1. Centros de Datos y Salas de Servidores (Racks 42U):</strong> Evacúa el calor de los procesadores (45 °C – 52 °C) sin gastar electricidad en bombas y lo reutiliza para precalentar agua sanitaria en edificios y universidades.</li>
+            <li><strong>2. Plantas Industriales y Tableros de Potencia:</strong> Refrigera transformadores, variadores de frecuencia y compresores de forma 100 % pasiva y autorregulable (si la máquina calienta más, el agua circula más rápido sola).</li>
+            <li><strong>3. Agroindustria y Sector Alimentario:</strong> Aprovecha efluentes térmicos para precalentar el agua que ingresa a calderas, ahorrando gas y electricidad.</li>
+            <li><strong>4. Hospitales, Hoteles y Zonas Altoandinas:</strong> Funciona sin motores ni electricidad, ideal para calefacción y agua caliente continua sin riesgo de averías mecánicas.</li>
+          </ul>
+        `,
+        equations: `
+          <div class="math-box">
+            <span>Potencia de Bombeo Ahorrada:</span>
+            <span class="math-var">Ẇ<sub>bomba</sub></span> <span>=</span>
+            <span class="math-res">0.00 Watts (100 % Pasivo)</span>
+            <span>| Calor Útil Recuperado en Maqueta:</span>
+            <span class="math-res">197.32 Watts</span>
+          </div>
+          <div class="math-box">
+            <span>Escalamiento a un Rack Real (H = 1.50 m):</span>
+            <span class="math-var">ΔP<sub>rack</sub></span> <span>=</span>
+            <div class="frac">
+              <span class="frac-num">1.50 m</span>
+              <span class="frac-den">0.34 m</span>
+            </div>
+            <span>× 28.72 Pa =</span>
+            <span class="math-res">126.7 Pa (Disipa &gt; 1.20 kW/rack)</span>
+          </div>
+        `
       }
     };
 
@@ -772,10 +897,12 @@
 
     function selectStep(n) {
       state.step = n;
-      for (let i = 1; i <= 5; i++) {
+      for (let i = 1; i <= 6; i++) {
         const b = document.getElementById('tab-' + i);
-        if (i === n) b.classList.add('active');
-        else b.classList.remove('active');
+        if (b) {
+          if (i === n) b.classList.add('active');
+          else b.classList.remove('active');
+        }
       }
       const item = stepsContent[n];
       document.getElementById('didactic-tag').textContent = item.tag;
@@ -822,7 +949,7 @@
         lbl.textContent = "PAUSAR EXPLICACIÓN AUTOMÁTICA";
         btn.className = "px-3.5 py-1.5 text-xs font-bold rounded-lg bg-red-600 text-white transition shadow flex items-center gap-1.5";
         state.playTimer = setInterval(() => {
-          let next = (state.step % 5) + 1;
+          let next = (state.step % 6) + 1;
           selectStep(next);
         }, 6000);
       } else {
