@@ -1,0 +1,961 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>UTP | Presentación Cinemática e Ingeniería del Prototipo Termosifónico 5GDHC</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script src="https://www.gstatic.com/antigravity/web/dev/tailwindcss.min.js"></script>
+  <link rel="stylesheet" href="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.css">
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/katex.min.js"></script>
+  <script defer src="https://cdn.jsdelivr.net/npm/katex@0.16.9/dist/contrib/auto-render.min.js"
+    onload="renderMathInElement(document.body, {delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]});"></script>
+  <style>
+    @import url('https://fonts.googleapis.com/css2?family=Inter:wght@300;400;500;600;700;800&family=JetBrains+Mono:wght@400;600;700&display=swap');
+    :root {
+      --bg-dark: #070b14;
+      --panel-dark: #0f172a;
+      --border-steel: #1e293b;
+      --accent-red: #dc2626;
+      --accent-cyan: #0ea5e9;
+      --accent-amber: #f59e0b;
+    }
+    body {
+      font-family: 'Inter', -apple-system, BlinkMacSystemFont, sans-serif;
+      background-color: var(--bg-dark);
+      color: #f1f5f9;
+      overflow-x: hidden;
+    }
+    .font-mono-tech {
+      font-family: 'JetBrains Mono', 'Consolas', monospace;
+    }
+    .cad-grid-bg {
+      background-color: #070b14;
+      background-image:
+        linear-gradient(to right, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(30, 41, 59, 0.45) 1px, transparent 1px),
+        linear-gradient(to right, rgba(14, 165, 233, 0.08) 1px, transparent 1px),
+        linear-gradient(to bottom, rgba(14, 165, 233, 0.08) 1px, transparent 1px);
+      background-size: 20px 20px, 20px 20px, 100px 100px, 100px 100px;
+    }
+    .glass-panel {
+      background: rgba(15, 23, 42, 0.88);
+      backdrop-filter: blur(12px);
+      border: 1px solid rgba(51, 65, 85, 0.75);
+      box-shadow: 0 12px 32px -4px rgba(0, 0, 0, 0.6);
+    }
+    /* Exploded view smooth transitions */
+    .cad-part {
+      transition: transform 0.85s cubic-bezier(0.22, 1, 0.36, 1), filter 0.4s ease, opacity 0.4s ease;
+      cursor: pointer;
+    }
+    .cad-part:hover {
+      filter: drop-shadow(0 0 10px rgba(56, 189, 248, 0.75));
+    }
+    .exploded #part-t-brass { transform: translate(0px, -48px); }
+    .exploded #part-clamps-l { transform: translate(-45px, 0px); }
+    .exploded #part-clamps-r { transform: translate(45px, 0px); }
+    .exploded #part-pillar-l { transform: translate(-28px, 8px); }
+    .exploded #part-pillar-r { transform: translate(28px, 8px); }
+    .exploded #part-base-wood { transform: translate(0px, 42px); }
+    .exploded #part-guides { transform: translate(0px, 22px); }
+    .exploded #part-heater { transform: translate(-24px, 24px); }
+
+    /* Thermal Vision Filter */
+    .thermal-mode #loop-fluid-core {
+      stroke: url(#flirGradient) !important;
+      filter: drop-shadow(0 0 12px rgba(249, 115, 22, 0.85));
+    }
+    .thermal-mode #part-base-wood,
+    .thermal-mode #part-pillar-l,
+    .thermal-mode #part-pillar-r {
+      opacity: 0.25;
+    }
+
+    @keyframes pulseHotspot {
+      0%, 100% { r: 6; opacity: 0.95; }
+      50% { r: 10; opacity: 0.45; }
+    }
+    .hotspot-ring {
+      animation: pulseHotspot 1.8s infinite ease-in-out;
+    }
+    .stage-btn.active {
+      background: linear-gradient(135deg, #991b1b 0%, #dc2626 100%);
+      border-color: #f87171;
+      color: #ffffff;
+      box-shadow: 0 0 18px rgba(220, 38, 38, 0.45);
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col justify-between">
+
+  <!-- TOP NAVIGATION & PRESENTATION HEADER -->
+  <header class="border-b border-slate-800 bg-slate-950/90 backdrop-blur sticky top-0 z-50 px-3 sm:px-6 py-2.5">
+    <div class="max-w-7xl mx-auto flex flex-col md:flex-row md:items-center md:justify-between gap-2">
+      <div class="flex items-center gap-3">
+        <div class="bg-red-700 text-white font-extrabold px-3 py-1 text-xs tracking-widest rounded-sm border border-red-500 shadow">
+          UTP • INGENIERÍA
+        </div>
+        <div>
+          <h1 class="text-xs sm:text-sm font-bold tracking-wide text-white uppercase">
+            Gemelo Digital Cinemático: Red Térmica 5GDHC por Anillo Termosifónico
+          </h1>
+          <p class="text-[11px] text-slate-400 font-mono-tech">
+            Curso: Fluidos y Termodinámica • Autor: Ernesto Leonidas Gonzales Pilco (U18203155)
+          </p>
+        </div>
+      </div>
+
+      <!-- Cinematic Auto-Tour & View Mode Controls -->
+      <div class="flex flex-wrap items-center gap-1.5">
+        <button id="btn-autotour" onclick="toggleAutoTour()" class="px-3 py-1.5 text-xs font-bold rounded bg-amber-600 hover:bg-amber-500 text-slate-950 transition flex items-center gap-1.5 shadow">
+          <span id="autotour-icon">▶</span> <span id="autotour-text">RECORRIDO CINEMÁTICO (AUTO)</span>
+        </button>
+        <button id="btn-explode" onclick="toggleExplode()" class="px-2.5 py-1.5 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          🔧 Vista Explosiva CAD
+        </button>
+        <button id="btn-thermal" onclick="toggleThermal()" class="px-2.5 py-1.5 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition">
+          🌡️ Cámara Termográfica
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <!-- 5 CINEMATIC STAGES BAR (FOR EXPOSITION WALKTHROUGH) -->
+  <nav class="bg-slate-900/90 border-b border-slate-800 px-3 py-2">
+    <div class="max-w-7xl mx-auto grid grid-cols-2 sm:grid-cols-5 gap-1.5">
+      <button onclick="setStage(1)" id="st-1" class="stage-btn active px-2.5 py-2 rounded border border-slate-700 bg-slate-800/70 text-left transition">
+        <div class="text-[10px] font-mono-tech uppercase opacity-80">Escena 01 • Arquitectura</div>
+        <div class="text-xs font-bold truncate">Despiece CAD de la Maqueta</div>
+      </button>
+      <button onclick="setStage(2)" id="st-2" class="stage-btn px-2.5 py-2 rounded border border-slate-700 bg-slate-800/70 text-left transition">
+        <div class="text-[10px] font-mono-tech uppercase opacity-80">Escena 02 • Hidrodinámica</div>
+        <div class="text-xs font-bold truncate">Empuje de Boussinesq y Poiseuille</div>
+      </button>
+      <button onclick="setStage(3)" id="st-3" class="stage-btn px-2.5 py-2 rounded border border-slate-700 bg-slate-800/70 text-left transition">
+        <div class="text-[10px] font-mono-tech uppercase opacity-80">Escena 03 • Termodinámica</div>
+        <div class="text-xs font-bold truncate">1ra Ley, 2da Ley y Exergía</div>
+      </button>
+      <button onclick="setStage(4)" id="st-4" class="stage-btn px-2.5 py-2 rounded border border-slate-700 bg-slate-800/70 text-left transition">
+        <div class="text-[10px] font-mono-tech uppercase opacity-80">Escena 04 • Oscilaciones</div>
+        <div class="text-xs font-bold truncate">MAS Subamortiguado (T = 1.77 s)</div>
+      </button>
+      <button onclick="setStage(5)" id="st-5" class="stage-btn col-span-2 sm:col-span-1 px-2.5 py-2 rounded border border-slate-700 bg-slate-800/70 text-left transition">
+        <div class="text-[10px] font-mono-tech uppercase opacity-80">Escena 05 • Laboratorio</div>
+        <div class="text-xs font-bold truncate">Validación con Trazador Rojo</div>
+      </button>
+    </div>
+  </nav>
+
+  <!-- MAIN INTERACTIVE CINEMATIC STAGE -->
+  <main class="max-w-7xl mx-auto w-full flex-1 p-2 sm:p-4 grid grid-cols-1 lg:grid-cols-12 gap-4 items-stretch">
+
+    <!-- LEFT / CENTER (7 COLS): INTERACTIVE 3D-STYLED CAD VIEWPORT WITH CLICKABLE HOTSPOTS -->
+    <section class="lg:col-span-7 glass-panel rounded-xl flex flex-col justify-between overflow-hidden relative cad-grid-bg">
+      
+      <!-- Top HUD Overlay inside CAD Viewport -->
+      <div class="p-3 bg-slate-950/80 border-b border-slate-800 flex flex-wrap items-center justify-between gap-2 z-10">
+        <div class="flex items-center gap-2">
+          <span class="w-2.5 h-2.5 rounded-full bg-emerald-400 animate-ping"></span>
+          <span id="hud-mode-title" class="text-xs font-bold uppercase tracking-wider text-sky-400 font-mono-tech">
+            ESCENA 01: ARQUITECTURA ESTRUCTURAL Y COTAS REALES (HAZ CLIC EN CUALQUIER PIEZA)
+          </span>
+        </div>
+        <div class="flex items-center gap-2 font-mono-tech text-xs">
+          <span class="px-2 py-0.5 rounded bg-slate-900 border border-slate-700 text-amber-400" id="hud-timer">
+            ⏱️ Trazador (20 cm): 7.46 s
+          </span>
+        </div>
+      </div>
+
+      <!-- Main Interactive SVG Prototype -->
+      <div id="cad-container" class="flex-1 flex items-center justify-center p-2 relative">
+        <svg id="prototype-svg" viewBox="0 0 600 470" class="w-full h-auto max-h-[430px] select-none">
+          <defs>
+            <linearGradient id="wood3d" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0%" stop-color="#eab676"/>
+              <stop offset="100%" stop-color="#b88346"/>
+            </linearGradient>
+            <linearGradient id="brass3d" x1="0" y1="0" x2="1" y2="0">
+              <stop offset="0%" stop-color="#b45309"/>
+              <stop offset="50%" stop-color="#fbbf24"/>
+              <stop offset="100%" stop-color="#78350f"/>
+            </linearGradient>
+            <linearGradient id="flirGradient" x1="0" y1="1" x2="1" y2="0">
+              <stop offset="0%" stop-color="#fde047"/>
+              <stop offset="35%" stop-color="#ef4444"/>
+              <stop offset="70%" stop-color="#a855f7"/>
+              <stop offset="100%" stop-color="#0284c7"/>
+            </linearGradient>
+            <filter id="glowRed" x="-20%" y="-20%" width="140%" height="140%">
+              <feGaussianBlur stdDeviation="4" result="blur"/>
+              <feComposite in="SourceGraphic" in2="blur" operator="over"/>
+            </filter>
+          </defs>
+
+          <!-- TECHNICAL DIMENSION LINES (BACKGROUND LAYER) -->
+          <g id="layer-dimensions" opacity="0.85">
+            <!-- Height H = 340 mm -->
+            <line x1="88" y1="74" x2="215" y2="74" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="88" y1="364" x2="215" y2="364" stroke="#38bdf8" stroke-width="1" stroke-dasharray="3 3"/>
+            <line x1="96" y1="74" x2="96" y2="364" stroke="#38bdf8" stroke-width="1.5"/>
+            <polygon points="96,74 92,84 100,84" fill="#38bdf8"/>
+            <polygon points="96,364 92,354 100,354" fill="#38bdf8"/>
+            <rect x="34" y="196" width="115" height="22" rx="3" fill="#0f172a" stroke="#38bdf8" stroke-width="1" transform="rotate(-90 92,219)"/>
+            <text x="92" y="211" fill="#38bdf8" font-size="10" font-weight="bold" font-family="monospace" text-anchor="middle" transform="rotate(-90 92,211)">H = 340 mm (0.34m)</text>
+
+            <!-- Calibration Distance Δz = 200 mm -->
+            <line x1="188" y1="145" x2="215" y2="145" stroke="#22c55e" stroke-width="1.5"/>
+            <line x1="188" y1="315" x2="215" y2="315" stroke="#22c55e" stroke-width="1.5"/>
+            <line x1="202" y1="145" x2="202" y2="315" stroke="#22c55e" stroke-width="1.5" stroke-dasharray="4 2"/>
+            <text x="208" y="233" fill="#4ade80" font-size="10" font-weight="bold" font-family="monospace">Δz = 20.0 cm</text>
+            <text x="208" y="245" fill="#86efac" font-size="8.5" font-family="monospace">(Tramo cronometrado)</text>
+
+            <!-- Width W = 192 mm -->
+            <line x1="175" y1="442" x2="425" y2="442" stroke="#94a3b8" stroke-width="1.5"/>
+            <text x="300" y="456" fill="#cbd5e1" font-size="10" font-family="monospace" font-weight="bold" text-anchor="middle">Ancho entre Ejes W = 192 mm | Base Madera Pino: 250 × 220 × 25 mm</text>
+          </g>
+
+          <!-- PART 1: PINE WOOD BASE (250 x 220 x 25 mm) -->
+          <g id="part-base-wood" class="cad-part" onclick="inspectPart('base')">
+            <polygon points="125,382 475,382 505,422 95,422" fill="url(#wood3d)" stroke="#78350f" stroke-width="2"/>
+            <rect x="95" y="422" width="410" height="14" rx="2" fill="#9a6b32" stroke="#78350f" stroke-width="1.5"/>
+            <!-- Wing nuts on base corners -->
+            <circle cx="125" cy="408" r="7" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+            <ellipse cx="125" cy="408" rx="12" ry="4" fill="#e2e8f0" stroke="#334155"/>
+            <circle cx="475" cy="408" r="7" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+            <ellipse cx="475" cy="408" rx="12" ry="4" fill="#e2e8f0" stroke="#334155"/>
+          </g>
+
+          <!-- PART 2: CENTRAL WOODEN GUIDE BLOCKS & CROSS BOLT -->
+          <g id="part-guides" class="cad-part" onclick="inspectPart('guides')">
+            <polygon points="262,370 280,370 275,408 257,408" fill="#d9a05b" stroke="#78350f" stroke-width="1.5"/>
+            <polygon points="320,370 338,370 333,408 315,408" fill="#d9a05b" stroke="#78350f" stroke-width="1.5"/>
+            <line x1="276" y1="389" x2="322" y2="389" stroke="#64748b" stroke-width="4"/>
+          </g>
+
+          <!-- PART 3: WHITE VERTICAL SIDE SUPPORTS (320 x 28 x 15 mm) -->
+          <g id="part-pillar-l" class="cad-part" onclick="inspectPart('pillars')">
+            <rect x="142" y="112" width="18" height="288" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+          </g>
+          <g id="part-pillar-r" class="cad-part" onclick="inspectPart('pillars')">
+            <rect x="440" y="112" width="18" height="288" rx="2" fill="#f8fafc" stroke="#475569" stroke-width="2"/>
+          </g>
+
+          <!-- PART 4: CLEAR PVC FLEXIBLE LOOP (Ø int 9.5 mm = 3/8", L = 1.06 m) -->
+          <g id="part-pvc-loop" class="cad-part" onclick="inspectPart('pvc')">
+            <!-- Outer translucent PVC wall -->
+            <path d="M 300 74 L 235 74 C 188 74, 175 102, 175 148 L 175 312 C 175 352, 205 364, 250 364 L 350 364 C 395 364, 425 352, 425 312 L 425 148 C 425 102, 412 74, 365 74 L 300 74"
+                  fill="none" stroke="#e2e8f0" stroke-width="22" stroke-linecap="round" opacity="0.35"/>
+            <!-- Inner Red Fluid Core -->
+            <path id="loop-fluid-core" d="M 300 74 L 235 74 C 188 74, 175 102, 175 148 L 175 312 C 175 352, 205 364, 250 364 L 350 364 C 395 364, 425 352, 425 312 L 425 148 C 425 102, 412 74, 365 74 L 300 74"
+                  fill="none" stroke="#dc2626" stroke-width="15" stroke-linecap="round" opacity="0.9"/>
+          </g>
+
+          <!-- STREAMLINE PARTICLES & TRACER PULSE -->
+          <g id="particles-container"></g>
+          <circle id="tracer-pulse-dot" cx="175" cy="315" r="8.5" fill="#fef08a" stroke="#dc2626" stroke-width="2.5" opacity="0" filter="url(#glowRed)"/>
+
+          <!-- PART 5: BLACK THERMAL ABSORPTION SLEEVE (BOTTOM-LEFT HEAT SOURCE) -->
+          <g id="part-heater" class="cad-part" onclick="inspectPart('heater')">
+            <path d="M 175 298 C 175 344, 196 360, 236 364" fill="none" stroke="#0f172a" stroke-width="23" stroke-linecap="round"/>
+            <path d="M 175 298 C 175 344, 196 360, 236 364" fill="none" stroke="#ef4444" stroke-width="2" stroke-dasharray="4 3" stroke-linecap="round"/>
+          </g>
+
+          <!-- PART 6: TOP BRASS T-FITTING (3/8") & VULCANIZING TAPE -->
+          <g id="part-t-brass" class="cad-part" onclick="inspectPart('tbrass')">
+            <!-- Black tape sleeves -->
+            <rect x="256" y="62" width="24" height="24" rx="2" fill="#0f172a" stroke="#334155"/>
+            <rect x="320" y="62" width="24" height="24" rx="2" fill="#0f172a" stroke="#334155"/>
+            <!-- Brass T body -->
+            <rect x="278" y="64" width="44" height="20" rx="2" fill="url(#brass3d)" stroke="#78350f" stroke-width="1.5"/>
+            <rect x="292" y="28" width="16" height="37" rx="2" fill="url(#brass3d)" stroke="#78350f" stroke-width="1.5"/>
+            <!-- Dynamic Oscillating Meniscus inside Top T -->
+            <rect id="meniscus-level" x="294" y="40" width="12" height="8" rx="1.5" fill="#ef4444"/>
+          </g>
+
+          <!-- PART 7: 4 GALVANIZED U-CLAMPS -->
+          <g id="part-clamps-l" class="cad-part" onclick="inspectPart('clamps')">
+            <rect x="150" y="140" width="32" height="14" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="150" y="308" width="32" height="14" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          </g>
+          <g id="part-clamps-r" class="cad-part" onclick="inspectPart('clamps')">
+            <rect x="418" y="140" width="32" height="14" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+            <rect x="418" y="308" width="32" height="14" rx="3" fill="#94a3b8" stroke="#1e293b" stroke-width="1.5"/>
+          </g>
+
+          <!-- CLICKABLE ENGINEERING HOTSPOT BEACONS (1 to 5) -->
+          <g onclick="inspectPart('tbrass')" class="cursor-pointer">
+            <circle cx="300" cy="24" r="8" fill="#f59e0b" class="hotspot-ring"/>
+            <circle cx="300" cy="24" r="8" fill="#f59e0b" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="300" y="28" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">1</text>
+          </g>
+          <g onclick="inspectPart('heater')" class="cursor-pointer">
+            <circle cx="192" cy="355" r="8" fill="#ef4444" class="hotspot-ring"/>
+            <circle cx="192" cy="355" r="8" fill="#ef4444" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="192" y="359" fill="#ffffff" font-size="10" font-weight="bold" text-anchor="middle">2</text>
+          </g>
+          <g onclick="inspectPart('pvc')" class="cursor-pointer">
+            <circle cx="175" cy="225" r="8" fill="#38bdf8" class="hotspot-ring"/>
+            <circle cx="175" cy="225" r="8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="175" y="229" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">3</text>
+          </g>
+          <g onclick="inspectPart('coldleg')" class="cursor-pointer">
+            <circle cx="425" cy="225" r="8" fill="#38bdf8" class="hotspot-ring"/>
+            <circle cx="425" cy="225" r="8" fill="#38bdf8" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="425" y="229" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">4</text>
+          </g>
+          <g onclick="inspectPart('base')" class="cursor-pointer">
+            <circle cx="300" cy="405" r="8" fill="#eab676" class="hotspot-ring"/>
+            <circle cx="300" cy="405" r="8" fill="#eab676" stroke="#0f172a" stroke-width="1.5"/>
+            <text x="300" y="409" fill="#0f172a" font-size="10" font-weight="bold" text-anchor="middle">5</text>
+          </g>
+
+          <!-- LIVE HUD CALLOUT CARDS INSIDE SVG -->
+          <g transform="translate(458, 175)">
+            <rect x="0" y="0" width="132" height="58" rx="6" fill="#0f172a" stroke="#0284c7" stroke-width="1.5"/>
+            <text x="66" y="15" fill="#38bdf8" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">RAMA DESCENDENTE ↓</text>
+            <text id="hud-tc" x="66" y="32" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Tc = 23.0 °C</text>
+            <text id="hud-rhoc" x="66" y="48" fill="#7dd3fc" font-size="9.5" font-family="monospace" text-anchor="middle">ρc = 997.54 kg/m³</text>
+          </g>
+
+          <g transform="translate(10, 82)">
+            <rect x="0" y="0" width="126" height="58" rx="6" fill="#0f172a" stroke="#dc2626" stroke-width="1.5"/>
+            <text x="63" y="15" fill="#f87171" font-size="9" font-weight="bold" font-family="monospace" text-anchor="middle">RAMA ASCENDENTE ↑</text>
+            <text id="hud-th" x="63" y="32" fill="#ffffff" font-size="13" font-weight="bold" font-family="monospace" text-anchor="middle">Th = 48.0 °C</text>
+            <text id="hud-rhoh" x="63" y="48" fill="#fca5a5" font-size="9.5" font-family="monospace" text-anchor="middle">ρh = 988.93 kg/m³</text>
+          </g>
+        </svg>
+      </div>
+
+      <!-- Bottom Quick Action Bar inside Viewport -->
+      <div class="p-3 bg-slate-950/90 border-t border-slate-800 flex flex-wrap items-center justify-between gap-2">
+        <div class="flex flex-wrap items-center gap-2">
+          <button onclick="launchTracerPulse()" class="px-3 py-1.5 text-xs font-bold rounded bg-red-600 hover:bg-red-500 text-white transition shadow flex items-center gap-1.5">
+            <span>💉</span> Inyectar Pulso Trazador (Δz = 20 cm)
+          </button>
+          <button onclick="exciteMeniscus()" class="px-3 py-1.5 text-xs font-bold rounded bg-sky-600 hover:bg-sky-500 text-white transition shadow flex items-center gap-1.5">
+            <span>〰️</span> Perturbar Menisco en T (22 mm)
+          </button>
+        </div>
+        <div class="text-[11px] font-mono-tech text-slate-400">
+          Volumen Neto: <strong class="text-white">75.13 mL</strong> • Circulación completa: <strong class="text-emerald-400" id="hud-loop-time">39.5 s</strong>
+        </div>
+      </div>
+    </section>
+
+    <!-- RIGHT (5 COLS): DYNAMIC STORYTELLING INSPECTOR, KA-TEX EQUATIONS & SCIENTIFIC OSCILLOSCOPE -->
+    <section class="lg:col-span-5 flex flex-col justify-between gap-3">
+
+      <!-- Card 1: Dynamic Narrative & Component Inspector -->
+      <div class="glass-panel rounded-xl p-4 space-y-2.5 border-l-4 border-l-red-600">
+        <div class="flex items-center justify-between">
+          <span id="story-badge" class="px-2 py-0.5 text-[10px] font-mono-tech font-bold uppercase rounded bg-red-500/20 text-red-300 border border-red-500/30">
+            INSPECTOR DE INGENIERÍA • COMPONENTE SELECCIONADO
+          </span>
+          <span class="text-[11px] font-mono-tech text-slate-400" id="story-step-indicator">Escena 1 / 5</span>
+        </div>
+        <h2 id="story-title" class="text-base sm:text-lg font-extrabold text-white tracking-tight">
+          Arquitectura del Anillo Termosifónico Cerrado 5GDHC
+        </h2>
+        <p id="story-body" class="text-xs sm:text-sm text-slate-300 leading-relaxed">
+          Haz clic en los puntos numerados <strong class="text-amber-400">(1 al 5)</strong> de la maqueta o activa la <strong>Vista Explosiva CAD</strong>. El prototipo reproduce a escala 1:5 un bucle pasivo de recuperación de calor residual con altura hidrostática $H = 0.34\text{ m}$ y conducto transparente de PVC cristal de $\varnothing_{\text{int}} = 9.5\text{ mm}$ ($3/8''$).
+        </p>
+        <!-- Equation Box rendered with KaTeX -->
+        <div id="story-math" class="p-2.5 rounded-lg bg-slate-950/90 border border-slate-800 text-center text-xs sm:text-sm text-sky-300 overflow-x-auto">
+          $$\Delta P_{\text{term}} = g \cdot H \cdot (\rho_c - \rho_h) = (9.81)(0.34)(997.54 - 988.93) = 28.72\text{ Pa}$$
+        </div>
+      </div>
+
+      <!-- Card 2: Interactive Boundary Conditions & Real-Time Telemetry -->
+      <div class="glass-panel rounded-xl p-3.5 space-y-3">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5">
+          <span class="text-xs font-bold uppercase tracking-wider text-slate-300 font-mono-tech">
+            🎛️ Parámetros Operativos y Telemetría en Vivo
+          </span>
+          <button onclick="resetMaqueta()" class="text-[11px] font-mono-tech text-sky-400 hover:underline">
+            Restaurar (48 °C / 23 °C)
+          </button>
+        </div>
+
+        <div class="grid grid-cols-2 gap-3">
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-400">Foco Caliente ($T_h$):</span>
+              <span id="val-th" class="font-mono-tech font-bold text-red-400">48.0 °C</span>
+            </div>
+            <input id="sl-th" type="range" min="26" max="68" step="0.5" value="48.0" oninput="updatePhysics()" class="w-full accent-red-500 h-1.5">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-400">Rama Fría ($T_c$):</span>
+              <span id="val-tc" class="font-mono-tech font-bold text-sky-400">23.0 °C</span>
+            </div>
+            <input id="sl-tc" type="range" min="15" max="38" step="0.5" value="23.0" oninput="updatePhysics()" class="w-full accent-sky-500 h-1.5">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-400">Altura Columna ($H$):</span>
+              <span id="val-h" class="font-mono-tech font-bold text-amber-400">0.34 m</span>
+            </div>
+            <input id="sl-h" type="range" min="0.20" max="1.20" step="0.02" value="0.34" oninput="updatePhysics()" class="w-full accent-amber-500 h-1.5">
+          </div>
+          <div>
+            <div class="flex justify-between text-xs mb-1">
+              <span class="text-slate-400">Diámetro Tubo ($D$):</span>
+              <span id="val-d" class="font-mono-tech font-bold text-emerald-400">9.5 mm</span>
+            </div>
+            <input id="sl-d" type="range" min="6.0" max="19.0" step="0.5" value="9.5" oninput="updatePhysics()" class="w-full accent-emerald-500 h-1.5">
+          </div>
+        </div>
+
+        <!-- 6 High-Contrast Engineering Readout Boxes -->
+        <div class="grid grid-cols-3 gap-2 pt-1">
+          <div class="bg-slate-950 border border-slate-800 rounded p-2">
+            <div class="text-[10px] text-slate-400 font-mono-tech">PRESIÓN BOYANTE</div>
+            <div id="kpi-dp" class="text-sm font-bold font-mono-tech text-amber-400">28.72 Pa</div>
+            <div id="kpi-drho" class="text-[10px] text-slate-500 font-mono-tech">Δρ = 8.61 kg/m³</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded p-2">
+            <div class="text-[10px] text-slate-400 font-mono-tech">VELOCIDAD FLUJO</div>
+            <div id="kpi-v" class="text-sm font-bold font-mono-tech text-emerald-400">2.68 cm/s</div>
+            <div id="kpi-q" class="text-[10px] text-slate-500 font-mono-tech">Q = 114.0 mL/min</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded p-2">
+            <div class="text-[10px] text-slate-400 font-mono-tech">REYNOLDS / DARCY</div>
+            <div id="kpi-re" class="text-sm font-bold font-mono-tech text-sky-400">Re = 355.4</div>
+            <div id="kpi-f" class="text-[10px] text-slate-500 font-mono-tech">f = 0.1801 (Lam.)</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded p-2">
+            <div class="text-[10px] text-slate-400 font-mono-tech">1RA LEY (CALOR Q̇)</div>
+            <div id="kpi-qdot" class="text-sm font-bold font-mono-tech text-red-400">197.3 W</div>
+            <div id="kpi-mdot" class="text-[10px] text-slate-500 font-mono-tech">ṁ = 1.89 g/s</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded p-2">
+            <div class="text-[10px] text-slate-400 font-mono-tech">2DA LEY (ENTROPÍA)</div>
+            <div id="kpi-sgen" class="text-sm font-bold font-mono-tech text-purple-400">+0.0785 W/K</div>
+            <div id="kpi-ex" class="text-[10px] text-slate-500 font-mono-tech">Exergía: 16.59 W</div>
+          </div>
+          <div class="bg-slate-950 border border-slate-800 rounded p-2">
+            <div class="text-[10px] text-slate-400 font-mono-tech">OSCILACIÓN (MAS)</div>
+            <div id="kpi-tosc" class="text-sm font-bold font-mono-tech text-cyan-400">T = 1.77 s</div>
+            <div id="kpi-gamma" class="text-[10px] text-slate-500 font-mono-tech">γ = 0.140 s⁻¹</div>
+          </div>
+        </div>
+      </div>
+
+      <!-- Card 3: Multi-Mode Oscilloscope Canvas (Oscillations / Poiseuille Profile / Transient Curves) -->
+      <div class="glass-panel rounded-xl p-3 flex-1 flex flex-col justify-between">
+        <div class="flex items-center justify-between border-b border-slate-800 pb-1.5 mb-2">
+          <span class="text-xs font-bold text-slate-300 font-mono-tech">📈 Osciloscopio Multiparamétrico</span>
+          <div class="flex gap-1">
+            <button onclick="setPlotMode('osc')" id="plt-osc" class="px-2 py-0.5 text-[10px] font-mono-tech font-bold rounded bg-sky-600 text-white">Oscilación y(t)</button>
+            <button onclick="setPlotMode('poiseuille')" id="plt-poiseuille" class="px-2 py-0.5 text-[10px] font-mono-tech rounded bg-slate-800 text-slate-300">Paraboloide u(r)</button>
+            <button onclick="setPlotMode('exp')" id="plt-exp" class="px-2 py-0.5 text-[10px] font-mono-tech rounded bg-slate-800 text-slate-300">Curva Exp. 10 min</button>
+          </div>
+        </div>
+        <canvas id="scope-canvas" width="480" height="165" class="w-full h-[155px] rounded bg-slate-950 border border-slate-800"></canvas>
+      </div>
+
+    </section>
+  </main>
+
+  <script>
+    function waterDensity(T) {
+      return 999.84 + 0.0679 * T - 0.00889 * T * T + 0.000065 * T * T * T;
+    }
+
+    let app = {
+      stage: 1,
+      autoTour: false,
+      autoTimer: null,
+      exploded: false,
+      thermal: false,
+      plotMode: 'osc',
+      Th: 48.0,
+      Tc: 23.0,
+      H: 0.34,
+      D_mm: 9.5,
+      dP: 28.72,
+      v_cms: 2.68,
+      Re: 355.4,
+      T_osc: 1.77,
+      gamma: 0.140,
+      oscTime: 0,
+      tracerActive: false,
+      tracerPos: 290,
+      tracerT0: 0
+    };
+
+    const stories = {
+      1: {
+        badge: "ESCENA 01 • ARQUITECTURA Y DISEÑO CAD",
+        title: "Despiece Estructural de la Maqueta Construida",
+        body: "La maqueta cuenta con una base de madera pino cepillado ($250 \\times 220 \\times 25\\text{ mm}$), dos parantes verticales blancos ($320\\text{ mm}$), cuatro abrazaderas metálicas en U, conducto de PVC cristal de $\\varnothing_{\\text{int}} = 9.5\\text{ mm}$ ($L = 1.06\\text{ m}$, $V = 75.13\\text{ mL}$) y un racor superior en T de bronce para purga de microburbujas.",
+        math: "$$A = \\frac{\\pi D^2}{4} = 0.7088\\text{ cm}^2 \\quad ; \\quad V_{\\text{fluido}} = A \\cdot L = 75.13\\text{ mL}$$"
+      },
+      2: {
+        badge: "ESCENA 02 • MECÁNICA DE FLUIDOS",
+        title: "Empuje Boyante de Boussinesq y Flujo Laminar de Poiseuille",
+        body: "Al calentar la base izquierda a $48.0\\text{ °C}$ ($\\rho_h = 988.93\\text{ kg/m}^3$) y enfriar la derecha a $23.0\\text{ °C}$ ($\\rho_c = 997.54\\text{ kg/m}^3$), la diferencia de densidad ($\\Delta\\rho = 8.61\\text{ kg/m}^3$) en la altura $H = 0.34\\text{ m}$ genera $28.72\\text{ Pa}$ que vencen la fricción de Darcy-Weisbach en régimen laminar ($Re = 355.4 < 2300$).",
+        math: "$$\\Delta P_{\\text{term}} = g H (\\rho_c - \\rho_h) = \\left[ \\frac{64}{Re}\\frac{L}{D} + K_{\\text{ef}} \\right] \\frac{\\rho_m v^2}{2} = 28.72\\text{ Pa}$$"
+      },
+      3: {
+        badge: "ESCENA 03 • TERMODINÁMICA (1RA Y 2DA LEY)",
+        title: "Recuperación de Calor Residual, Entropía y Exergía",
+        body: "Por Primera Ley sin trabajo de bomba ($\\dot{W} = 0$), el caudal autónomo de $114.0\\text{ mL/min}$ ($\\dot{m} = 1.89\\text{ g/s}$) transporta $\\dot{Q} = 197.32\\text{ W}$. Por Segunda Ley (Clausius), respecto al entorno de Lima ($T_0 = 21.0\\text{ °C} = 294.15\\text{ K}$), genera $\\dot{S}_{\\text{gen}} = +0.0785\\text{ W/K} > 0$ y recupera $\\dot{Ex} = 16.59\\text{ W}$ de exergía.",
+        math: "$$\\dot{Q} = \\dot{m} C_p (T_h - T_c) = 197.32\\text{ W} \\quad ; \\quad \\dot{S}_{\\text{gen}} = \\frac{\\dot{Q}}{T_0} - \\frac{\\dot{Q}}{T_{\\text{foco}}} = +0.0785\\text{ W/K}$$"
+      },
+      4: {
+        badge: "ESCENA 04 • OSCILACIONES MECÁNICAS Y TÉRMICAS",
+        title: "Movimiento Armónico Subamortiguado en el Bucle ($T_d = 1.77\\text{ s}$)",
+        body: "Las dos columnas verticales acopladas al racor superior en T forman un oscilador gravitatorio en U. Al perturbar la columna con $A_0 = 22\\text{ mm}$, la viscosidad laminar amortigua la onda con $\\gamma = 0.140\\text{ s}^{-1}$, describiendo 5 ciclos en $8.85\\text{ s}$ ($T_{\\text{exp}} = 1.77\\text{ s}$ frente a $1.70\\text{ s}$ teóricos, error de $4.12\\%$).",
+        math: "$$\\frac{d^2y}{dt^2} + 2\\gamma\\frac{dy}{dt} + \\omega_0^2 y = 0 \\implies y(t) = A_0 e^{-\\gamma t}\\cos(\\omega_d t)$$"
+      },
+      5: {
+        badge: "ESCENA 05 • VALIDACIÓN EXPERIMENTAL EN LABORATORIO",
+        title: "Cronometraje del Trazador Rojo en Tramo $\\Delta z = 20.0\\text{ cm}$",
+        body: "En tres corridas experimentales, el frente de colorante rojo recorrió los $20.0\\text{ cm}$ entre abrazaderas en $7.46 \\pm 0.06\\text{ s}$, validando una velocidad real $v_{\\text{exp}} = 2.68\\text{ cm/s}$ frente a $v_{\\text{teo}} = 2.81\\text{ cm/s}$ (error relativo de solo $4.63\\%$).",
+        math: "$$v_{\\text{exp}} = \\frac{\\Delta z}{\\Delta t} = \\frac{20.0\\text{ cm}}{7.46\\text{ s}} = 2.68\\text{ cm/s} \\quad (\\text{Error} = 4.63\\%)$$"
+      }
+    };
+
+    const partDetails = {
+      tbrass: {
+        badge: "PIEZA 01 • RACOR EN 'T' DE BRONCE DE 3/8\" + CINTA VULCANIZANTE",
+        title: "Purga de Gases Disueltos, Vaso de Expansión y Puerto de Trazador",
+        body: "Ubicado en la cota más alta ($H = 340\\text{ mm}$). Cumple 3 funciones críticas: 1) Evacúa microburbujas de aire que por tensión superficial bloquearían el sifón térmico; 2) Absorbe la dilatación térmica del agua ($\\beta = 3.4\\times 10^{-4}\\text{ K}^{-1}$); y 3) Permite inyectar el trazador rojo y medir la oscilación del menisco.",
+        math: "$$K_{\\text{local, T}} = 1.80 \\quad ; \\quad T_{\\text{osc, menisco}} = 1.77\\text{ s}$$"
+      },
+      heater: {
+        badge: "PIEZA 02 • FOCO TÉRMICO INFERIOR (SERVIDOR / CALOR RESIDUAL)",
+        title: "Zona Colectora Recubierta en Negro ($L_{\\text{arco}} = 85\\text{ mm}$)",
+        body: "Emula la disipación por efecto Joule de un rack de servidores. El agua ingresa a $23.0\\text{ °C}$ y se calienta a $48.0\\text{ °C}$, disminuyendo su densidad de $997.54$ a $988.93\\text{ kg/m}^3$ e iniciando el ascenso convectivo natural sin bombas eléctricas.",
+        math: "$$\\rho(T_h) = \\rho_c [1 - \\beta(T_h - T_c)] = 988.93\\text{ kg/m}^3$$"
+      },
+      pvc: {
+        badge: "PIEZA 03 • RAMA ASCENDENTE (PVC CRISTAL Ø INT 9.5 mm)",
+        title: "Columna Caliente de Ascenso en Régimen Laminar ($Re = 355.4$)",
+        body: "Tramo vertical izquierdo donde actúa el empuje de Arquímedes/Boussinesq. Entre las dos abrazaderas metálicas se encuentra el segmento calibrado $\\Delta z = 20.0\\text{ cm}$ donde el trazador rojo asciende en $7.46\\text{ s}$ a $2.68\\text{ cm/s}$.",
+        math: "$$u(r) = 2 v_{\\text{media}} \\left[ 1 - \\left(\\frac{r}{R}\\right)^2 \\right] \\implies u_{\\text{máx}} = 5.36\\text{ cm/s}$$"
+      },
+      coldleg: {
+        badge: "PIEZA 04 • RAMA DESCENDENTE E INTERCAMBIO 5GDHC",
+        title: "Disipación Térmica y Retorno por Gravedad ($T_c = 23.0\\text{ °C}$)",
+        body: "Luego de ceder $197.3\\text{ W}$ de potencia térmica en la zona superior hacia la red secundaria/entorno, el fluido recupera densidad ($997.54\\text{ kg/m}^3$) y desciende por gravedad por la columna derecha cerrando el ciclo termodinámico.",
+        math: "$$\\dot{Q}_{\\text{out}} = U \\cdot A_s \\cdot \\Delta T_{\\text{LMTD}} = 197.32\\text{ W}$$"
+      },
+      base: {
+        badge: "PIEZA 05 • BASE DE MADERA PINO Y PARANTES LATERALES",
+        title: "Estructura Portante Rígida ($250 \\times 220 \\times 25\\text{ mm}$)",
+        body: "Base de madera pino cepillado con pernos coche y tuercas mariposa, dos bloques guía centrales separados $35\\text{ mm}$ para fijar el foco térmico y dos parantes verticales blancos de $320\\text{ mm}$ con 4 abrazaderas en U.",
+        math: "$$\\text{Relación de Aspecto Hidrostática: } \\frac{H}{W} = \\frac{340\\text{ mm}}{192\\text{ mm}} = 1.77$$"
+      },
+      guides: {
+        badge: "PIEZA 05B • BLOQUES GUÍA CENTRALES CON PERNO PASANTE",
+        title: "Alineación del Foco Térmico bajo la Curva Inferior",
+        body: "Dos tacos paralelos de madera pino ($35\\text{ mm}$ de separación interna) unidos por un perno transversal que aseguran la posición invariable de la fuente de calor durante las corridas experimentales.",
+        math: "$$\\dot{Q}_{\\text{in}} \\longrightarrow \\text{Transferencia Conductiva Directa al Bucle}$$"
+      },
+      pillars: {
+        badge: "PIEZA 05C • PARANTES VERTICALES Y ABRAZADERAS EN U",
+        title: "Sujeción Vertical sin Estrangulamiento del Conducto",
+        body: "Mantienen las columnas de PVC perfectamente verticales a $90^\\circ$ respecto a la base para garantizar que toda la altura $H = 0.34\\text{ m}$ contribuya al vector gravitatorio $g = 9.81\\text{ m/s}^2$.",
+        math: "$$\\Delta P_{\\text{term}} = \\rho_c g \\beta H \\Delta T \\propto H \\cdot \\sin(90^\\circ)$$"
+      },
+      clamps: {
+        badge: "PIEZA 05D • ABRAZADERAS METÁLICAS GALVANIZADAS TIPO U",
+        title: "Puntos de Referencia del Tramo Calibrado ($\\Delta z = 20.0\\text{ cm}$)",
+        body: "Las abrazaderas inferior y superior izquierdas delimitan exactamente los $200\\text{ mm}$ utilizados para cronometrar el ascenso del trazador colorimétrico rojo.",
+        math: "$$\\Delta z = z_{\\text{sup}} - z_{\\text{inf}} = 200\\text{ mm} = 0.20\\text{ m}$$"
+      }
+    };
+
+    // Create 28 fluid particles along loop
+    const corePath = document.getElementById('loop-fluid-core');
+    const pContainer = document.getElementById('particles-container');
+    const totalLength = corePath.getTotalLength();
+    let particles = [];
+    for (let i = 0; i < 28; i++) {
+      const c = document.createElementNS("http://www.w3.org/2000/svg", "circle");
+      c.setAttribute("r", "3.6");
+      c.setAttribute("fill", "#fecaca");
+      c.setAttribute("opacity", "0.9");
+      pContainer.appendChild(c);
+      particles.push({ el: c, dist: (i / 28) * totalLength });
+    }
+
+    function renderLatex() {
+      if (window.renderMathInElement) {
+        renderMathInElement(document.getElementById('story-body'), {
+          delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]
+        });
+        renderMathInElement(document.getElementById('story-math'), {
+          delimiters: [{left: '$$', right: '$$', display: true}, {left: '$', right: '$', display: false}]
+        });
+      }
+    }
+
+    function setStage(n) {
+      app.stage = n;
+      for (let i = 1; i <= 5; i++) {
+        const b = document.getElementById('st-' + i);
+        if (i === n) b.classList.add('active');
+        else b.classList.remove('active');
+      }
+      const st = stories[n];
+      document.getElementById('story-badge').textContent = st.badge;
+      document.getElementById('story-step-indicator').textContent = `Escena ${n} / 5`;
+      document.getElementById('story-title').textContent = st.title;
+      document.getElementById('story-body').innerHTML = st.body;
+      document.getElementById('story-math').innerHTML = st.math;
+      document.getElementById('hud-mode-title').textContent = st.badge;
+      renderLatex();
+
+      // Trigger visual actions matched to each stage
+      if (n === 1) {
+        setPlotMode('osc');
+      } else if (n === 2) {
+        setPlotMode('poiseuille');
+      } else if (n === 3) {
+        setPlotMode('exp');
+      } else if (n === 4) {
+        setPlotMode('osc');
+        exciteMeniscus();
+      } else if (n === 5) {
+        setPlotMode('exp');
+        launchTracerPulse();
+      }
+    }
+
+    function inspectPart(key) {
+      const info = partDetails[key] || partDetails.base;
+      document.getElementById('story-badge').textContent = info.badge;
+      document.getElementById('story-title').textContent = info.title;
+      document.getElementById('story-body').innerHTML = info.body;
+      document.getElementById('story-math').innerHTML = info.math;
+      renderLatex();
+    }
+
+    function toggleExplode() {
+      app.exploded = !app.exploded;
+      const svg = document.getElementById('prototype-svg');
+      const btn = document.getElementById('btn-explode');
+      if (app.exploded) {
+        svg.classList.add('exploded');
+        btn.className = "px-2.5 py-1.5 text-xs font-bold rounded bg-sky-600 text-white border border-sky-400 transition shadow";
+      } else {
+        svg.classList.remove('exploded');
+        btn.className = "px-2.5 py-1.5 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition";
+      }
+    }
+
+    function toggleThermal() {
+      app.thermal = !app.thermal;
+      const svg = document.getElementById('prototype-svg');
+      const btn = document.getElementById('btn-thermal');
+      if (app.thermal) {
+        svg.classList.add('thermal-mode');
+        btn.className = "px-2.5 py-1.5 text-xs font-bold rounded bg-purple-600 text-white border border-purple-400 transition shadow";
+      } else {
+        svg.classList.remove('thermal-mode');
+        btn.className = "px-2.5 py-1.5 text-xs font-semibold rounded bg-slate-800 hover:bg-slate-700 text-slate-200 border border-slate-700 transition";
+      }
+    }
+
+    function toggleAutoTour() {
+      app.autoTour = !app.autoTour;
+      const btn = document.getElementById('btn-autotour');
+      const txt = document.getElementById('autotour-text');
+      const icn = document.getElementById('autotour-icon');
+      if (app.autoTour) {
+        icn.textContent = "⏸";
+        txt.textContent = "PAUSAR RECORRIDO CINEMÁTICO";
+        btn.className = "px-3 py-1.5 text-xs font-bold rounded bg-red-600 hover:bg-red-500 text-white transition flex items-center gap-1.5 shadow";
+        app.autoTimer = setInterval(() => {
+          let next = (app.stage % 5) + 1;
+          setStage(next);
+          if (next === 1 && !app.exploded) toggleExplode();
+          if (next === 2 && app.exploded) toggleExplode();
+          if (next === 3 && !app.thermal) toggleThermal();
+          if (next === 4 && app.thermal) toggleThermal();
+        }, 6500);
+      } else {
+        icn.textContent = "▶";
+        txt.textContent = "RECORRIDO CINEMÁTICO (AUTO)";
+        btn.className = "px-3 py-1.5 text-xs font-bold rounded bg-amber-600 hover:bg-amber-500 text-slate-950 transition flex items-center gap-1.5 shadow";
+        clearInterval(app.autoTimer);
+      }
+    }
+
+    function launchTracerPulse() {
+      app.tracerActive = true;
+      app.tracerPos = 310;
+      app.tracerT0 = performance.now();
+      document.getElementById('tracer-pulse-dot').setAttribute("opacity", "1");
+    }
+
+    function exciteMeniscus() {
+      app.oscTime = 0;
+    }
+
+    function resetMaqueta() {
+      document.getElementById('sl-th').value = 48.0;
+      document.getElementById('sl-tc').value = 23.0;
+      document.getElementById('sl-h').value = 0.34;
+      document.getElementById('sl-d').value = 9.5;
+      updatePhysics();
+      exciteMeniscus();
+    }
+
+    function setPlotMode(m) {
+      app.plotMode = m;
+      ['osc', 'poiseuille', 'exp'].forEach(k => {
+        const b = document.getElementById('plt-' + k);
+        if (k === m) b.className = "px-2 py-0.5 text-[10px] font-mono-tech font-bold rounded bg-sky-600 text-white";
+        else b.className = "px-2 py-0.5 text-[10px] font-mono-tech rounded bg-slate-800 text-slate-300";
+      });
+      drawScope();
+    }
+
+    function updatePhysics() {
+      let Th = parseFloat(document.getElementById('sl-th').value);
+      let Tc = parseFloat(document.getElementById('sl-tc').value);
+      if (Tc >= Th - 0.5) {
+        Tc = Th - 0.5;
+        document.getElementById('sl-tc').value = Tc;
+      }
+      const H = parseFloat(document.getElementById('sl-h').value);
+      const D_mm = parseFloat(document.getElementById('sl-d').value);
+      const D = D_mm / 1000.0;
+
+      document.getElementById('val-th').textContent = Th.toFixed(1) + " °C";
+      document.getElementById('val-tc').textContent = Tc.toFixed(1) + " °C";
+      document.getElementById('val-h').textContent = H.toFixed(2) + " m";
+      document.getElementById('val-d').textContent = D_mm.toFixed(1) + " mm";
+
+      const rhoh = waterDensity(Th);
+      const rhoc = waterDensity(Tc);
+      const drho = Math.max(0.05, rhoc - rhoh);
+      const rhom = 0.5 * (rhoh + rhoc);
+      const Tm = 0.5 * (Th + Tc);
+      const mum = (1.002e-3) * Math.pow(10, (20 - Tm) / (Tm + 96) * 1.25);
+
+      const dP = 9.81 * H * drho;
+      const L = 2 * H + 0.38;
+      const A = Math.PI * D * D / 4.0;
+
+      const C1 = (32 * mum * L) / (D * D);
+      const Kef = 58.5 * Math.pow(0.0095 / D, 1.2);
+      const C2 = 0.5 * Kef * rhom;
+      const v_ms = (-C1 + Math.sqrt(C1 * C1 + 4 * C2 * dP)) / (2 * C2);
+      const v_cms = v_ms * 100.0;
+
+      const Re = (rhom * v_ms * D) / mum;
+      const f = Re > 1 ? 64.0 / Re : 0;
+      const Q_m3s = A * v_ms;
+      const Q_mlmin = Q_m3s * 1e6 * 60.0;
+      const mdot_kgs = rhom * Q_m3s;
+      const mdot_gs = mdot_kgs * 1000.0;
+      const Cp = 4180.6;
+      const Qdot = mdot_kgs * Cp * (Th - Tc);
+      const T0 = 294.15;
+      const Tfoco = (Th + 12.0) + 273.15;
+      const Sgen = (Qdot / T0) - (Qdot / Tfoco);
+      const Ex = Qdot * (1.0 - T0 / (Th + 273.15));
+
+      const num = mum / rhom;
+      const gamma = (16 * num) / (D * D) * 1.1;
+      const T_osc = 1.77 * Math.sqrt(H / 0.34);
+
+      app.Th = Th; app.Tc = Tc; app.H = H; app.D_mm = D_mm;
+      app.dP = dP; app.v_cms = v_cms; app.Re = Re;
+      app.T_osc = T_osc; app.gamma = gamma;
+
+      document.getElementById('kpi-dp').textContent = dP.toFixed(2) + " Pa";
+      document.getElementById('kpi-drho').textContent = "Δρ = " + drho.toFixed(2) + " kg/m³";
+      document.getElementById('kpi-v').textContent = v_cms.toFixed(2) + " cm/s";
+      document.getElementById('kpi-q').textContent = "Q = " + Q_mlmin.toFixed(1) + " mL/min";
+      document.getElementById('kpi-re').textContent = "Re = " + Re.toFixed(1);
+      document.getElementById('kpi-f').textContent = "f = " + f.toFixed(4) + " (Lam.)";
+      document.getElementById('kpi-qdot').textContent = Qdot.toFixed(1) + " W";
+      document.getElementById('kpi-mdot').textContent = "ṁ = " + mdot_gs.toFixed(2) + " g/s";
+      document.getElementById('kpi-sgen').textContent = "+" + Sgen.toFixed(4) + " W/K";
+      document.getElementById('kpi-ex').textContent = "Exergía: " + Ex.toFixed(2) + " W";
+      document.getElementById('kpi-tosc').textContent = "T = " + T_osc.toFixed(2) + " s";
+      document.getElementById('kpi-gamma').textContent = "γ = " + gamma.toFixed(3) + " s⁻¹";
+
+      document.getElementById('hud-th').textContent = "Th = " + Th.toFixed(1) + " °C";
+      document.getElementById('hud-rhoh').textContent = "ρh = " + rhoh.toFixed(2) + " kg/m³";
+      document.getElementById('hud-tc').textContent = "Tc = " + Tc.toFixed(1) + " °C";
+      document.getElementById('hud-rhoc').textContent = "ρc = " + rhoc.toFixed(2) + " kg/m³";
+      document.getElementById('hud-loop-time').textContent = ((L * 100) / Math.max(0.1, v_cms)).toFixed(1) + " s";
+
+      drawScope();
+    }
+
+    function drawScope() {
+      const c = document.getElementById('scope-canvas');
+      const ctx = c.getContext('2d');
+      const W = c.width, H = c.height;
+      ctx.clearRect(0, 0, W, H);
+
+      const padL = 44, padR = 14, padT = 14, padB = 22;
+      const pW = W - padL - padR;
+      const pH = H - padT - padB;
+
+      // Grid
+      ctx.strokeStyle = "rgba(51, 65, 85, 0.45)";
+      ctx.lineWidth = 1;
+      for (let i = 0; i <= 4; i++) {
+        const y = padT + (i / 4) * pH;
+        ctx.beginPath(); ctx.moveTo(padL, y); ctx.lineTo(W - padR, y); ctx.stroke();
+      }
+
+      if (app.plotMode === 'osc') {
+        const midY = padT + pH / 2;
+        const omega = (2 * Math.PI) / app.T_osc;
+        const g = app.gamma;
+
+        ctx.strokeStyle = "rgba(239, 68, 68, 0.5)";
+        ctx.setLineDash([4, 3]);
+        for (let sgn of [1, -1]) {
+          ctx.beginPath();
+          for (let px = 0; px <= pW; px++) {
+            const t = (px / pW) * 18.0;
+            const y = midY - sgn * (pH * 0.44) * Math.exp(-g * t);
+            if (px === 0) ctx.moveTo(padL + px, y); else ctx.lineTo(padL + px, y);
+          }
+          ctx.stroke();
+        }
+        ctx.setLineDash([]);
+
+        ctx.strokeStyle = "#38bdf8";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let px = 0; px <= pW; px++) {
+          const t = (px / pW) * 18.0;
+          const y = midY - (pH * 0.44) * Math.exp(-g * t) * Math.cos(omega * t);
+          if (px === 0) ctx.moveTo(padL + px, y); else ctx.lineTo(padL + px, y);
+        }
+        ctx.stroke();
+
+        if (app.oscTime <= 18.0) {
+          const cx = padL + (app.oscTime / 18.0) * pW;
+          const cy = midY - (pH * 0.44) * Math.exp(-g * app.oscTime) * Math.cos(omega * app.oscTime);
+          ctx.fillStyle = "#facc15";
+          ctx.beginPath(); ctx.arc(cx, cy, 4.5, 0, 2 * Math.PI); ctx.fill();
+        }
+
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "10px monospace";
+        ctx.fillText("+22mm", 4, padT + 8);
+        ctx.fillText(" 0 mm", 4, midY + 3);
+        ctx.fillText("-22mm", 4, H - padB);
+        ctx.fillText("Tiempo t (0 a 18 s) • Periodo T = " + app.T_osc.toFixed(2) + " s", padL + 60, H - 5);
+      } else if (app.plotMode === 'poiseuille') {
+        const uMax = Math.max(0.5, 2.0 * app.v_cms);
+        const sMax = Math.max(7.5, uMax * 1.15);
+
+        ctx.fillStyle = "rgba(220, 38, 38, 0.18)";
+        ctx.strokeStyle = "#ef4444";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let px = 0; px <= pW; px++) {
+          const rn = -1.0 + 2.0 * (px / pW);
+          const u = uMax * (1.0 - rn * rn);
+          const x = padL + px;
+          const y = (H - padB) - (u / sMax) * pH;
+          if (px === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        ctx.lineTo(padL + pW, H - padB);
+        ctx.lineTo(padL, H - padB);
+        ctx.closePath();
+        ctx.fill();
+
+        const yMean = (H - padB) - (app.v_cms / sMax) * pH;
+        ctx.strokeStyle = "#38bdf8";
+        ctx.setLineDash([4, 3]);
+        ctx.beginPath(); ctx.moveTo(padL, yMean); ctx.lineTo(W - padR, yMean); ctx.stroke();
+        ctx.setLineDash([]);
+
+        ctx.fillStyle = "#38bdf8";
+        ctx.font = "10px monospace";
+        ctx.fillText("v_media = " + app.v_cms.toFixed(2) + " cm/s", padL + 8, yMean - 5);
+        ctx.fillStyle = "#fca5a5";
+        ctx.fillText("u_máx(r=0) = " + uMax.toFixed(2) + " cm/s", padL + pW / 2 - 55, (H - padB) - (uMax / sMax) * pH - 5);
+        ctx.fillStyle = "#94a3b8";
+        ctx.fillText("Perfil Radial Laminar u(r) en D = " + app.D_mm.toFixed(1) + " mm", padL + 75, H - 5);
+      } else {
+        // Experimental 10-min curve
+        const tMin = [0,1,2,3,4,5,6,7,8,9,10];
+        const dP_pts = [0, 4.4, 9.67, 15.34, 20.47, 24.45, 26.88, 28.02, 28.51, 28.72, 28.72];
+        ctx.strokeStyle = "#f59e0b";
+        ctx.lineWidth = 2.2;
+        ctx.beginPath();
+        for (let i = 0; i < tMin.length; i++) {
+          const x = padL + (i / 10) * pW;
+          const y = (H - padB) - (dP_pts[i] / 34.0) * pH;
+          if (i === 0) ctx.moveTo(x, y); else ctx.lineTo(x, y);
+        }
+        ctx.stroke();
+        for (let i = 0; i < tMin.length; i++) {
+          const x = padL + (i / 10) * pW;
+          const y = (H - padB) - (dP_pts[i] / 34.0) * pH;
+          ctx.fillStyle = "#fef08a";
+          ctx.beginPath(); ctx.arc(x, y, 3, 0, 2 * Math.PI); ctx.fill();
+        }
+        ctx.fillStyle = "#94a3b8";
+        ctx.font = "10px monospace";
+        ctx.fillText("32 Pa", 4, padT + 8);
+        ctx.fillText(" 0 Pa", 4, H - padB);
+        ctx.fillText("Evolución Experimental ΔP_term (0 a 10 min) -> Estacionario: 28.72 Pa", padL + 20, H - 5);
+      }
+    }
+
+    let lastT = performance.now();
+    function tick(now) {
+      const dt = (now - lastT) / 1000.0;
+      lastT = now;
+
+      const step = app.v_cms * 13.0 * dt;
+      for (let p of particles) {
+        p.dist -= step;
+        if (p.dist < 0) p.dist += totalLength;
+        const pt = corePath.getPointAtLength(p.dist);
+        p.el.setAttribute("cx", pt.x);
+        p.el.setAttribute("cy", pt.y);
+      }
+
+      if (app.tracerActive) {
+        app.tracerPos -= step;
+        if (app.tracerPos < 0) app.tracerPos += totalLength;
+        const pt = corePath.getPointAtLength(app.tracerPos);
+        const dot = document.getElementById('tracer-pulse-dot');
+        dot.setAttribute("cx", pt.x);
+        dot.setAttribute("cy", pt.y);
+
+        const targetTime = 20.0 / Math.max(0.05, app.v_cms);
+        const elap = Math.min(targetTime, ((now - app.tracerT0) / 1000.0) * 2.1);
+        document.getElementById('hud-timer').textContent = `⏱️ Trazador (20 cm): ${elap.toFixed(2)} s`;
+        if (elap >= targetTime) app.tracerActive = false;
+      }
+
+      app.oscTime += dt;
+      const omega = (2 * Math.PI) / app.T_osc;
+      const dy = 5.0 * Math.exp(-app.gamma * app.oscTime) * Math.cos(omega * app.oscTime);
+      document.getElementById('meniscus-level').setAttribute("y", (40 - dy).toFixed(2));
+
+      if (app.plotMode === 'osc' && app.oscTime <= 18.0) {
+        drawScope();
+      }
+
+      requestAnimationFrame(tick);
+    }
+
+    updatePhysics();
+    requestAnimationFrame(tick);
+  </script>
+</body>
+</html>
